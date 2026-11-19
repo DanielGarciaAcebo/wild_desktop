@@ -1,0 +1,5 @@
+# Ignorar todo lo que hay dentro de .config
+/*
+
+# Incluir únicamente este archivo
+!/.gitignore
