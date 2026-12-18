@@ -10,6 +10,8 @@ La última elección se conserva al cerrar sesión. La rama `main` guarda la ver
 | Super + Ctrl + R | Pasar al siguiente: Mora → Lavanda → Malva → Berenjena |
 | Super + T | Abrir Alacritty |
 | Super + E | Abrir el gestor de archivos Wild |
+| Super + F1 | Cambiar el fondo en todos los monitores y alternar cascada, rombo y mosaico |
+| Super + Mayús + F1 | Elegir la colección de fondos en Wofi |
 
 | Tono | Fondo | Selección |
 | --- | --- | --- |
@@ -92,5 +94,5 @@ y abre `wild-themes/preview.html` desde el navegador. La vista previa no cambia 
 
 Consulta [cómo funciona y cómo personalizarlo](PIXEL-ART.md). Para volver al
 escritorio neón, guarda tus cambios, ejecuta `git switch --no-overwrite-ignore main`
-desde el repositorio y vuelve a entrar en tu sesión. Los fondos y la rotación
-se mantienen independientes del tema.
+desde el repositorio y vuelve a entrar en tu sesión. La [rotación y las transiciones](hypr/hyprpaper/README.md)
+usan tus imágenes locales. El tono elegido cambia los colores de la transición, no los PNG.

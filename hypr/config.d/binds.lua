@@ -16,9 +16,11 @@ return function(programs)
     hl.bind(mainMod .. " + CTRL + R", hl.dsp.exec_cmd(programs.themes .. " --siguiente"))
     hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 
-    -- Captura de pantalla y cambio de fondo: mismos comandos y rutas.
+    -- Captura, cambio de fondo y selección de colección.
     hl.bind(mainMod .. " + L", hl.dsp.exec_cmd([[bash -c "hyprshot -m region"]]))
-    hl.bind(mainMod .. " + F1", hl.dsp.exec_cmd([[bash -c "~/.config/hypr/hyprpaper/scripts/random_wall.sh"]]))
+    local wallpaper = [["$HOME/.config/hypr/hyprpaper/scripts/random_wall.sh"]]
+    hl.bind(mainMod .. " + F1", hl.dsp.exec_cmd(wallpaper))
+    hl.bind(mainMod .. " + SHIFT + F1", hl.dsp.exec_cmd(wallpaper .. " --menu"))
 
     -- Alternar ventana flotante y mover/redimensionar con el ratón.
     hl.bind(mainMod .. " + V", hl.dsp.window.float())

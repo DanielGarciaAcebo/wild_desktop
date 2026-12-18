@@ -27,6 +27,9 @@
 !/hypr/hyprpaper/hyprpaper.conf
 !/hypr/hyprpaper/scripts/
 !/hypr/hyprpaper/scripts/random_wall.sh
+!/hypr/hyprpaper/scripts/wild_wall.py
+!/hypr/hyprpaper/scripts/pixel_transition.py
+!/hypr/hyprpaper/README.md
 !/hypr/hyprpaper/scripts/wallpaper_events.sh
 !/hypr/LEEME.txt
 !/mako/
