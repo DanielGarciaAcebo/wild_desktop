@@ -6,6 +6,16 @@ Carpeta del proyecto: `~/.config/wild-bluetooth-panel/`.
 
 La interfaz actual tiene estilo violeta, tamaño inicial de **1100 × 1000**, ninguna cabecera visible y un control de confianza compacto. El indicador de confianza mide 14 × 14 píxeles contando el borde.
 
+## Auriculares pixelados
+
+<img src="auriculares.png" width="480" alt="Mora, Lavanda, Malva y Berenjena. Arriba, auriculares conectados con almohadillas en verde salvia. Abajo, desconectados.">
+
+De izquierda a derecha: Mora, Lavanda, Malva y Berenjena. Las almohadillas
+se iluminan en verde salvia al conectar los auriculares (fila superior).
+El panel dibuja el icono desde la cuadrícula `HEADPHONES` de [main.py](main.py).
+Cada carácter ocupa 3 × 3 píxeles y el punto es transparente. La imagen de
+arriba es solo una vista previa: edita la cuadrícula para cambiar el dibujo.
+
 ## Archivos
 
 | Archivo | Responsabilidad |
@@ -26,7 +36,7 @@ Los cuatro archivos de la aplicación deben estar juntos. El CSS se busca junto 
 - Una sesión gráfica con acceso a D-Bus de sesión para la instancia única.
 - Hyprland y Waybar para las integraciones descritas abajo.
 
-La fuente configurada es `JetBrainsMono Nerd Font`, con `monospace` como alternativa. Este proyecto se coloca y ejecuta manualmente; no incluye instalador.
+La rama `pixel-art` usa [Tiny5](../README.md#fuente-y-requisitos) y los colores de `../wild-themes`. Pulsa **Super + Mayús + R** para cambiar la paleta.
 
 ## Arranque
 

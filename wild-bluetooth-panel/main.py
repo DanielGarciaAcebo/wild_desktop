@@ -2,18 +2,61 @@
 """Ventana GTK3 del panel Bluetooth. BlueZ conserva el estado de los dispositivos."""
 
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import gi
 
 gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
-from gi.repository import Gdk, Gio, Gtk, Pango
+gi.require_version("GdkPixbuf", "2.0")
+from gi.repository import Gdk, GdkPixbuf, Gio, Gtk, Pango
 
 from bluetooth_backend import BluetoothBackend
 
 
 APP_DIR = Path(__file__).resolve().parent
+
+
+# Auriculares de 16 × 16. Cada punto transparente deja ver la tarjeta.
+HEADPHONES = (
+    ".....######.....",
+    "...##LLLmmm##...",
+    "..#Lmmssssmmm#..",
+    ".#Lm##....##ms#.",
+    ".#ms#......#ms#.",
+    "#Lm#........#ms#",
+    "#ms#........#ms#",
+    "#ss###....###ss#",
+    ".##La#....#aL##.",
+    "#Lm#a#....#a#mL#",
+    "#Lm#a#....#a#mm#",
+    "#mm#a#....#a#mm#",
+    "#ms#a#....#a#ms#",
+    ".#s#s#....#s#s#.",
+    "..#ss#....#ss#..",
+    "...##......##...",
+)
+
+
+@lru_cache(maxsize=8)
+def headphone_pixbuf(colors):
+    data = ["16 16 6 1", ". c None"]
+    data.extend(f"{key} c {color}" for key, color in zip("#smLa", colors))
+    icon = GdkPixbuf.Pixbuf.new_from_xpm_data(data + list(HEADPHONES))
+    return icon.scale_simple(48, 48, GdkPixbuf.InterpType.NEAREST)
+
+
+def headphone_icon(image, connected):
+    context = image.get_style_context()
+    colors = []
+    for role in ("borde", "canto", "malva", "texto", "salvia" if connected else "canto"):
+        found, color = context.lookup_color(role)
+        if not found:
+            return None
+        rgb = (color.red, color.green, color.blue)
+        colors.append("#" + "".join(f"{round(c * 255):02x}" for c in rgb))
+    return headphone_pixbuf(tuple(colors))
 
 
 def label(text="", css_class=None, wrap=True):
@@ -58,7 +101,8 @@ class DeviceRow(Gtk.Box):
         self.get_style_context().add_class("device-row")
 
         header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        self.icon = Gtk.Image.new_from_icon_name("bluetooth-symbolic", Gtk.IconSize.DIALOG)
+        self.icon = Gtk.Image()
+        self.icon.connect("style-updated", self._refresh_icon)
         header.pack_start(self.icon, False, False, 0)
         names = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         self.name = label(css_class="device-name", wrap=False)
@@ -90,6 +134,17 @@ class DeviceRow(Gtk.Box):
         self.trusted.connect("toggled", self._trust)
         self.pack_start(self.trusted, False, False, 0)
 
+    def _refresh_icon(self, image):
+        name = self.device.get("icon") or "bluetooth-symbolic"
+        if name.removesuffix("-symbolic") in ("audio-headphones", "audio-headset"):
+            icon = headphone_icon(image, self.device["connected"])
+            if icon is not None:
+                if image.get_storage_type() != Gtk.ImageType.PIXBUF or image.get_pixbuf() != icon:
+                    image.set_from_pixbuf(icon)
+                return
+        if image.get_storage_type() != Gtk.ImageType.ICON_NAME or image.get_icon_name()[0] != name:
+            image.set_from_icon_name(name, Gtk.IconSize.DIALOG)
+
     def update(self, device, state):
         self.device = dict(device)
         path = device["path"]
@@ -104,7 +159,7 @@ class DeviceRow(Gtk.Box):
         self.name.set_text(device["name"])
         self.name.set_tooltip_text(device["name"])
         self.address.set_text(device["address"])
-        self.icon.set_from_icon_name(device.get("icon") or "bluetooth-symbolic", Gtk.IconSize.DIALOG)
+        self._refresh_icon(self.icon)
         if busy:
             status = busy
         elif blocked:

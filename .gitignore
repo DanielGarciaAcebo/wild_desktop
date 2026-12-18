@@ -67,6 +67,7 @@
 !/wild-audio-panel/style.css
 !/wild-audio-panel/toggle.sh
 !/wild-bluetooth-panel/
+!/wild-bluetooth-panel/auriculares.png
 !/wild-bluetooth-panel/bluetooth_agent.py
 !/wild-bluetooth-panel/bluetooth_backend.py
 !/wild-bluetooth-panel/main.py
