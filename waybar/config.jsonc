@@ -1,0 +1,42 @@
+{
+    // Waybar configuration for Hyprland
+    "include": [
+        "~/.config/waybar/modules/workspaces.jsonc",
+        "~/.config/waybar/modules/mpd.jsonc",
+        "~/.config/waybar/modules/tray.jsonc",
+        "~/.config/waybar/modules/bluetooth.jsonc",
+        "~/.config/waybar/modules/spotify.jsonc",
+        "~/.config/waybar/modules/pulseaudio.jsonc",
+        "~/.config/waybar/modules/network.jsonc",
+        "~/.config/waybar/modules/clock.jsonc",
+        "~/.config/waybar/modules/power.jsonc"
+    ],
+
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "spacing": 4,
+
+    "modules-left": [
+        "network",
+        "cpu",
+        "memory"
+    ],
+
+    "modules-center": [
+        "hyprland/workspaces",
+        "tray"
+    ],
+
+    "modules-right": [
+        "mpd",
+        "bluetooth",
+        "custom/spotify",
+        "pulseaudio",
+        "clock#date",
+        "clock#time",
+        "custom/power",
+        "custom/reboot",
+        "custom/suspend"
+    ]
+}

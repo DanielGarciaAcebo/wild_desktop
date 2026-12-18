@@ -1,0 +1,14 @@
+{
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "persistent-workspaces": false,
+        "warp-on-scroll": false,
+        "format": "{name}: {icon}",
+        "format-icons": {
+            "active": "",
+            "urgent": "",
+            "default": ""
+        }
+    }
+}

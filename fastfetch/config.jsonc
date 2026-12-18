@@ -1,0 +1,37 @@
+{
+  "logo": {
+    "type": "builtin",
+    "padding": {
+      "right": 3
+    },
+    "color": {
+      "1": "magenta",
+      "2": "light_magenta"
+    }
+  },
+  "display": {
+    "separator": "  →  ",
+    "color": {
+      "keys": "magenta",
+      "title": "light_magenta"
+    }
+  },
+  "modules": [
+    "title",
+    "separator",
+    { "type": "os", "key": "Sistema" },
+    { "type": "wm", "key": "\uf359 Escritorio" },
+    { "type": "kernel", "key": "Kernel" },
+    { "type": "uptime", "key": "Encendido" },
+    "break",
+    { "type": "cpu", "key": "Procesador" },
+    { "type": "gpu", "key": "Gráfica" },
+    { "type": "memory", "key": "RAM" },
+    { "type": "disk", "key": "Discos" },
+    { "type": "display", "key": "Pantalla" },
+    "break",
+    { "type": "terminal", "key": "Terminal" },
+    { "type": "shell", "key": "Shell" },
+    "colors"
+  ]
+}

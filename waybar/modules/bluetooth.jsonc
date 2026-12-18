@@ -1,0 +1,9 @@
+{
+    "bluetooth": {
+        "format-on": "",
+        "format-disabled": "",
+        "tooltip-format": "{status}",
+        "on-click": "python3 \"$HOME/.config/wild-bluetooth-panel/main.py\"",
+        "on-click-right": "rfkill toggle bluetooth"
+    }
+}

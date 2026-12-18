@@ -1,0 +1,9 @@
+[Unit]
+Description=Hyprpaper wallpaper daemon
+
+[Service]
+ExecStart=/usr/bin/hyprpaper -c %h/.config/hypr/hyprpaper/hyprpaper.conf
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

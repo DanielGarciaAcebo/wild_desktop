@@ -1,0 +1,64 @@
+/* ~/.config/wofi/style.css */
+
+/* Paleta */
+@define-color bg rgba(0, 0, 0, 0.35);
+@define-color surface rgba(12, 12, 18, 0.80);
+@define-color surface2 rgba(22, 22, 32, 0.85);
+@define-color border rgba(190, 90, 255, 0.35);
+@define-color accent rgba(190, 90, 255, 0.35);
+@define-color text #EDE7F6;
+@define-color muted rgba(237, 231, 246, 0.72);
+
+#window {
+  background-color: @bg;
+}
+
+#outer-box {
+  background: transparent;
+  padding: 24px;
+}
+
+#input {
+  background-color: @surface;
+  color: @text;
+  border: 1px solid @border;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 16px;
+}
+
+#inner-box {
+  margin-top: 14px;
+  background: transparent;
+}
+
+#entry {
+  background-color: transparent;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+#entry:selected {
+  background-color: @accent;
+}
+
+#img {
+  margin-right: 10px;
+}
+
+#text {
+  color: @muted;
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 14px;
+}
+
+#entry:selected #text {
+  color: @text;
+}
+
+/* Si alguna vez reactivas actions, esto evita el “botón raro” destacando */
+#expander-box, #expander-button {
+  background: transparent;
+  border: none;
+}

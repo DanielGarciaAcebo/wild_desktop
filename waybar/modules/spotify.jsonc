@@ -1,0 +1,14 @@
+{
+    "custom/spotify": {
+        "format": "{}",
+        "exec": "sh -lc 'pgrep -x spotify >/dev/null || { echo \"{\\\"text\\\":\\\"\\\",\\\"tooltip\\\":\\\"Abrir Spotify\\\",\\\"class\\\":\\\"stopped\\\"}\"; exit 0; }; ~/.config/waybar/script/spotify-status.py 2>/dev/null || echo \"{\\\"text\\\":\\\"\\\",\\\"tooltip\\\":\\\"Spotify\\\",\\\"class\\\":\\\"stopped\\\"}\"'",
+        "return-type": "json",
+        "interval": 2,
+        "tooltip": true,
+
+        "on-click": "sh -lc 'pgrep -x spotify >/dev/null && hyprctl dispatch \"hl.dsp.focus({window=[[class:^(Spotify)$]]})\" || spotify-launcher'",
+        "on-click-right": "playerctl -p spotify play-pause 2>/dev/null",
+        "on-scroll-up": "playerctl -p spotify next 2>/dev/null",
+        "on-scroll-down": "playerctl -p spotify previous 2>/dev/null"
+    }
+}

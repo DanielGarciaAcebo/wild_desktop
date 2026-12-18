@@ -1,0 +1,11 @@
+{
+    "network": {
+        "format": "",
+        "format-ethernet": "",
+        "format-wifi": "",
+        "format-linked": "",
+        "format-disconnected": "",
+        "format-disabled": "",
+        "tooltip": false
+    }
+}

@@ -1,0 +1,17 @@
+# Archivo de configuración de Wofi
+
+show = drun                  # Modo "drun": muestra aplicaciones (.desktop):contentReference[oaicite:9]{index=9}
+allow_images=true            # Mostrado de imagenes
+image_size=28                # Tamaño de imagenes
+colums=3                     # Columnas
+lines=15                     # Lineas
+width = 60%                  # Ancho al 100% de la pantalla (pantalla completa):contentReference[oaicite:10]{index=10}
+height = 100%                # Alto al 100% de la pantalla (pantalla completa):contentReference[oaicite:11]{index=11}
+location = center            # Ubicación centrada (por defecto ya es center):contentReference[oaicite:12]{index=12}
+normal_window = false        # Ejecutar Wofi como ventana normal en vez de capa full-screen:contentReference[oaicite:3]{index=3}
+hide_scroll = true           # Ocultar la barra de desplazamiento:contentReference[oaicite:13]{index=13}
+matching = Fuzzy             # Búsqueda simple (contiene la cadena):contentReference[oaicite:14]{index=14}
+insensitive = true           # Ignorar mayúsc/minús en la búsqueda (case-insensitive):contentReference[oaicite:15]{index=15}
+gtk_dark = true              # (Opcional) Usar variante oscura del tema GTK:contentReference[oaicite:16]{index=16}
+layer = overlay              # (Opcional) Forzar capa overlay; normalmente no hace falta
+no_actions=true

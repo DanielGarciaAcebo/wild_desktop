@@ -1,0 +1,147 @@
+HYPRLAND 0.56.2 — CONFIGURACIÓN DE WILDFLY EN LUA
+================================================
+
+Preparado a partir de My_PC-config-20261023-173906.zip.
+Es una migración de formato, con los valores de tu configuración actual.
+No contiene instaladores y no instala paquetes ni actualiza Hyprland.
+
+QUÉ INCLUYE
+
+  hypr/hyprland.lua
+  hypr/config.d/binds.lua
+  hypr/config.d/autostart.lua
+  hypr/config.d/windowrule.lua
+  hypr/config.d/layers.lua
+  waybar/modules/spotify.jsonc
+
+Los cinco archivos Lua sustituyen la función de los cinco .conf activos.
+Puedes conservar los .conf originales: no se borran ni se sobrescriben.
+El cambio de Spotify es necesario porque, con configuración Lua,
+«hyprctl dispatch» recibe una expresión Lua. El botón sigue enfocando
+Spotify si está abierto, o ejecutando spotify-launcher en caso contrario.
+Todos los demás campos de ese módulo se conservan exactamente.
+
+No copies toda la carpeta hypr reemplazando la existente desde el explorador.
+Se añaden solo los archivos indicados; hyprpaper y sus scripts ya están en tu PC.
+El panel Python, su gráfica, el mute, sus estilos y su lanzador no cambian.
+
+1. EXTRAER Y COMPROBAR ANTES DE ACTIVAR
+
+Extrae el ZIP. Abre una terminal en la carpeta que contiene este LEEME.txt,
+las carpetas hypr y waybar, y el archivo VERIFICACION.txt.
+
+Ejecuta:
+
+  Hyprland --verify-config -c "$PWD/hypr/hyprland.lua"
+
+Este comando verifica el archivo indicado sin iniciar otro escritorio ni
+aplicar la configuración a tu sesión. Los comandos de arranque están
+registrados en el evento hyprland.start; no se ejecutan al leer el archivo.
+
+Debe indicar «config ok». Si informa de un error, no copies los archivos:
+conserva la salida para revisar el punto exacto. La prueba real del parser de
+tu versión instalada completa las comprobaciones realizadas aquí.
+
+2. GUARDAR UNA COPIA DE TU CONFIGURACIÓN ACTUAL
+
+En la misma terminal, ejecuta este bloque. No necesita sudo:
+
+  hypr_backup="$(mktemp -d "$HOME/.config/backup-hypr-lua-XXXXXXXX")"
+  mkdir -p "$hypr_backup/waybar/modules"
+  cp -a -- "$HOME/.config/hypr" "$hypr_backup/hypr"
+  cp -a -- "$HOME/.config/waybar/modules/spotify.jsonc" "$hypr_backup/waybar/modules/spotify.jsonc"
+  printf 'Copia guardada en: %s\n' "$hypr_backup"
+
+Apunta la ruta que imprime. Si una copia falla, resuelve ese error antes
+del paso siguiente.
+
+3. COPIAR LOS SEIS ARCHIVOS
+
+Desde la misma carpeta extraída:
+
+  cp -v -- ./hypr/config.d/*.lua "$HOME/.config/hypr/config.d/"
+  cp -v -- ./waybar/modules/spotify.jsonc "$HOME/.config/waybar/modules/spotify.jsonc"
+  cp -v -- ./hypr/hyprland.lua "$HOME/.config/hypr/hyprland.lua"
+
+Los módulos se copian antes que el archivo principal para que estén listos
+cuando este los cargue. Se mantiene tu resto de configuración tal como está.
+
+4. ACTIVAR
+
+Guarda el trabajo de tus aplicaciones, cierra sesión y vuelve a entrar.
+No hace falta reiniciar el PC. El cierre de sesión cierra las aplicaciones.
+Al iniciar normalmente, Hyprland 0.56.2 prioriza hyprland.lua sobre .conf.
+No uses una simple recarga como sustituto de este paso de cambio de formato.
+
+Excepción: si tu lanzador fuerza «-c .../hyprland.conf», o tienes la variable
+HYPRLAND_CONFIG apuntando al .conf, debes dirigir ese ajuste al .lua. El ZIP
+no contiene el lanzador de tu sesión, así que ese ajuste externo no se modifica.
+Si el aviso sigue, primero comprueba esta posibilidad y el texto del aviso.
+Esta migración atiende la obsolescencia de Hyprlang; no identifica por sí sola
+una advertencia cuyo texto todavía no hemos visto.
+
+Después de entrar:
+
+  hyprctl configerrors
+
+Debería salir vacío. Comprueba tus dos monitores, SUPER+T, cambio de espacios,
+volumen, el botón de Spotify, el fondo y la apertura del panel desde Waybar.
+En adelante, edita los .lua; editar los viejos .conf ya no cambiará la sesión.
+
+5. VOLVER ATRÁS
+
+Como los .conf originales siguen en su sitio, desactiva la entrada Lua:
+
+  mv -- "$HOME/.config/hypr/hyprland.lua" "$HOME/.config/hypr/hyprland.lua.disabled"
+
+Restaura también Spotify. Sustituye la ruta de ejemplo por la copia anotada:
+
+  cp -a -- "$HOME/.config/backup-hypr-lua-XXXXXXXX/waybar/modules/spotify.jsonc" "$HOME/.config/waybar/modules/spotify.jsonc"
+
+Si cambiaste un -c o HYPRLAND_CONFIG explícito en el paso 4, devuélvelo al .conf.
+Guarda tu trabajo, cierra sesión y entra de nuevo.
+Los cuatro módulos .lua pueden quedarse: sin la entrada principal no se cargan.
+Si no pudieras abrir terminal en el escritorio, puedes hacer lo mismo desde
+una consola con Ctrl+Alt+F3, iniciando sesión con tu usuario.
+
+QUÉ CAMBIA EN EL CÓDIGO Y POR QUÉ
+
+• Los bloques general/decoration/input pasan a tablas de hl.config({...}).
+  Mantienen sus valores. Las cadenas van entre comillas y los campos llevan coma.
+• Los source pasan a require con rutas relativas explícitas. Esto conserva el
+  punto literal de la carpeta config.d y permite probar el paquete antes de copiar.
+• Los programas son una tabla local que binds.lua recibe como argumento.
+• Los exec-once pasan a hl.on("hyprland.start", ...), conservando orden y comandos.
+• Los atajos usan hl.bind y acciones hl.dsp. Los flags mouse/locked/repeating
+  corresponden a los bindm/bindl/bindel que ya tenías.
+• Las reglas usan hl.window_rule y hl.layer_rule. Sus nombres nuevos sirven
+  para identificarlas, sin cambiar las coincidencias ni los efectos.
+• Las animaciones usan hl.curve y hl.animation, con los mismos tiempos y curvas.
+
+DETALLES PREEXISTENTES QUE SE HAN CONSERVADO
+
+• «env = QT_QPA_PLATFORM=xcb» no contenía la coma necesaria; no establecía
+  QT_QPA_PLATFORM. No se convierte en un ajuste efectivo porque eso forzaría
+  Qt a XWayland y alteraría el funcionamiento. Está explicado en hyprland.lua.
+• SUPER+G y SUPER+SHIFT+G conservan sus comandos originales. confine_cursor
+  no existe en Hyprland 0.56.2; esos atajos ya no confinaban el cursor. El texto
+  de error del subproceso puede cambiar con Lua, pero no se añade otra acción.
+• La tecla de brillo sigue ejecutando «bri», como el original.
+• Se mantienen los arranques repetidos de gnome-keyring y las reglas no_blur
+  repetidas. No se ha aprovechado la migración para reorganizar el arranque.
+• Tema, smart gaps, permisos, opciones de dwindle comentadas y reglas del
+  panel siguen sin activarse. Hyprpaper conserva su formato y sus scripts.
+
+FUENTES UTILIZADAS
+
+Código oficial del tag v0.56.2, correspondiente a tu versión instalada:
+https://github.com/hyprwm/Hyprland/tree/v0.56.2/src/config
+https://github.com/hyprwm/Hyprland/blob/v0.56.2/example/hyprland.lua
+https://github.com/hyprwm/Hyprland/blob/v0.56.2/src/main.cpp
+
+Documentación de la serie 0.56:
+https://wiki.hypr.land/0.56.0/Configuring/Start/
+https://wiki.hypr.land/0.56.0/Configuring/Basics/Binds/
+https://wiki.hypr.land/0.56.0/Configuring/Basics/Dispatchers/
+https://wiki.hypr.land/0.56.0/Configuring/Basics/Autostart/
+https://wiki.hypr.land/0.56.0/Configuring/Basics/Window-Rules/

@@ -1,0 +1,200 @@
+/* Wild Bluetooth Panel: la misma paleta violeta y rosa del panel de audio. */
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 12px;
+    color: #f8e8ff;
+}
+
+window {
+    background: transparent;
+}
+
+.panel {
+    background: rgba(10, 0, 20, 0.94);
+    border: 1px solid rgba(255, 119, 255, 0.75);
+    border-radius: 24px;
+    box-shadow: 0 0 22px rgba(160, 32, 240, 0.32);
+    padding: 22px;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ff77ff;
+}
+
+.subtitle, .device-meta {
+    color: rgba(248, 232, 255, 0.72);
+}
+
+.card {
+    background: rgba(30, 0, 48, 0.62);
+    border: 1px solid rgba(186, 85, 211, 0.42);
+    border-radius: 18px;
+    padding: 16px;
+}
+
+.section-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: #e0b0ff;
+}
+
+.device-row {
+    background: rgba(46, 0, 62, 0.42);
+    border: 1px solid rgba(186, 85, 211, 0.32);
+    border-radius: 14px;
+    padding: 14px;
+}
+
+.device-row:hover {
+    background: rgba(68, 0, 88, 0.48);
+    border-color: rgba(255, 119, 255, 0.68);
+}
+
+.device-row.connected {
+    border-color: rgba(131, 225, 199, 0.68);
+}
+
+.device-name {
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffb0ef;
+}
+
+.device-meta {
+    font-size: 11px;
+}
+
+.badge {
+    color: #9be9d1;
+    font-size: 11px;
+}
+
+.empty {
+    padding: 24px;
+    color: rgba(248, 232, 255, 0.72);
+}
+
+.muted {
+    opacity: 0.65;
+}
+
+.error {
+    color: #ffb6bd;
+}
+
+button {
+    background: rgba(160, 32, 240, 0.24);
+    border: 1px solid rgba(255, 119, 255, 0.55);
+    border-radius: 12px;
+    padding: 8px 12px;
+}
+
+button:hover {
+    background: rgba(160, 32, 240, 0.46);
+}
+
+button.primary {
+    background: rgba(160, 32, 240, 0.52);
+    border-color: #ff77ff;
+}
+
+button.danger {
+    color: #ffc2cd;
+    border-color: rgba(255, 151, 171, 0.48);
+}
+
+button:disabled {
+    opacity: 0.45;
+}
+
+entry, combobox button {
+    background: rgba(12, 0, 24, 0.85);
+    border: 1px solid rgba(186, 85, 211, 0.5);
+    border-radius: 10px;
+    padding: 8px;
+    caret-color: #ff77ff;
+}
+
+entry:focus {
+    border-color: #ff77ff;
+}
+
+checkbutton check {
+    background: rgba(12, 0, 24, 0.85);
+    border: 1px solid rgba(186, 85, 211, 0.7);
+    border-radius: 4px;
+    min-width: 15px;
+    min-height: 15px;
+}
+
+checkbutton check:checked {
+    background: #9e36c8;
+    color: #ffffff;
+}
+
+switch {
+    background: #30153e;
+    border-radius: 16px;
+}
+
+switch:checked {
+    background: #963bc3;
+}
+
+switch slider {
+    background: #ead2f3;
+    border-radius: 14px;
+}
+
+scrollbar slider {
+    background: rgba(224, 176, 255, 0.42);
+    border-radius: 6px;
+    min-width: 6px;
+    min-height: 24px;
+}
+
+window.bluetooth-dialog {
+    background: #1a0829;
+}
+
+tooltip {
+    background: #251033;
+    border: 1px solid #89529c;
+    border-radius: 8px;
+}
+
+/* Control de confianza compacto, con espacio entre el check y su texto. */
+checkbutton.trust-toggle {
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+checkbutton.trust-toggle check {
+    min-width: 12px;
+    min-height: 12px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid rgba(186, 85, 211, 0.7);
+    border-radius: 3px;
+    background: rgba(12, 0, 24, 0.85);
+    box-shadow: none;
+}
+
+checkbutton.trust-toggle check:checked {
+    background: #9e36c8;
+    color: #ffffff;
+}
+
+checkbutton.trust-toggle label {
+    font-size: 11px;
+    padding: 0;
+    margin: 0;
+    margin-left: 6px;
+}

@@ -1,0 +1,12 @@
+{
+    "clock#date": {
+        "format": "{:%Y-%m-%d}",
+        "tooltip-format": "<span size='12pt' weight='bold'>{:%B %Y}</span>\n<span size='16pt' font='JetBrainsMono Nerd Font'>{calendar}</span>",
+        "on-click": "ikhal"
+    },
+
+    "clock#time": {
+        "format": "{:%H:%M}",
+        "tooltip": false
+    }
+}

@@ -1,0 +1,19 @@
+{
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": false,
+        "on-click": "shutdown now"
+    },
+
+    "custom/reboot": {
+        "format": "↻",
+        "tooltip": false,
+        "on-click": "reboot"
+    },
+
+    "custom/suspend": {
+        "format": "☾",
+        "tooltip": false,
+        "on-click": "systemctl suspend"
+    }
+}
