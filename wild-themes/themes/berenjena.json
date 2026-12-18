@@ -1,0 +1,14 @@
+{
+  "name": "Berenjena",
+  "colors": {
+    "borde": "#17111c",
+    "base": "#261b30",
+    "placa": "#3c2a43",
+    "canto": "#614566",
+    "malva": "#bf96b4",
+    "texto": "#eee3e6",
+    "suave": "#bda6bf",
+    "salvia": "#b8bfaa",
+    "rosa": "#e89caa"
+  }
+}

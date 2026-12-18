@@ -1,11 +1,11 @@
 {
     "network": {
-        "format": "",
-        "format-ethernet": "",
-        "format-wifi": "",
-        "format-linked": "",
-        "format-disconnected": "",
-        "format-disabled": "",
+        "format": "RED",
+        "format-ethernet": "LAN",
+        "format-wifi": "Wi-Fi {signalStrength}%",
+        "format-linked": "SIN IP",
+        "format-disconnected": "SIN RED",
+        "format-disabled": "OFF",
         "tooltip": false
     }
 }

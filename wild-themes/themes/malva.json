@@ -1,0 +1,14 @@
+{
+  "name": "Malva",
+  "colors": {
+    "borde": "#1f1b28",
+    "base": "#302a3d",
+    "placa": "#433b52",
+    "canto": "#655976",
+    "malva": "#bcaacc",
+    "texto": "#eee7df",
+    "suave": "#b6aabe",
+    "salvia": "#b4c6ae",
+    "rosa": "#dda4a6"
+  }
+}

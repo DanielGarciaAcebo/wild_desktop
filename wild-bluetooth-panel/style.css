@@ -1,18 +1,7 @@
-/* Costa al anochecer · Bluetooth · GTK 3
- * Paleta compartida; cada panel se puede usar por separado. */
-@define-color ink   #182337;
-@define-color deep  #0d1627;
-@define-color deck  #203149;
-@define-color tile  #293e56;
-@define-color rail  #4d6980;
-@define-color foam  #fff0cc;
-@define-color mist  #bacfd5;
-@define-color sea   #77c5ab;
-@define-color sun   #f5bb69;
-@define-color coral #f17d75;
+/* Wild · Bluetooth · GTK 3. Colores de wild-themes/panel_theme.py. */
 
 * {
-    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", "Symbols Nerd Font", monospace;
     font-size: 12px;
     border-radius: 0;
     text-shadow: none;
@@ -20,41 +9,42 @@
 }
 
 window {
-    color: @foam;
+    color: @texto;
     background: transparent;
 }
 
 /* Doble marco de consola y sombra sin desenfoque. */
 .panel {
-    background: rgba(24, 35, 55, 0.96);
-    color: @foam;
-    border: 2px solid @sea;
+    background: alpha(@base, 0.96);
+    color: @texto;
+    border: 2px solid @malva;
     padding: 18px;
-    box-shadow: 0 0 0 3px @deep, 4px 4px 0 3px @deep,
-                inset 0 0 0 3px @ink, inset 0 0 0 5px @rail;
+    box-shadow: 0 0 0 3px @borde, 4px 4px 0 3px @borde,
+                inset 0 0 0 3px @base, inset 0 0 0 5px @canto;
 }
 
 .card {
-    background: @deck;
-    color: @foam;
+    background: mix(@base, @placa, 0.35);
+    color: @texto;
     padding: 14px;
-    border: 2px solid @rail;
-    box-shadow: inset 0 -2px @ink, 3px 3px @deep;
+    border: 2px solid @canto;
+    box-shadow: inset 0 -2px @base, 3px 3px @borde;
 }
 
 /* Pictograma hecho con bloques: no necesitas instalar una fuente de iconos. */
 .section-title {
-    color: @sun;
-    font-size: 15px;
-    font-weight: bold;
+    color: @malva;
+    font-family: "Tiny5", "JetBrainsMono Nerd Font", monospace;
+    font-size: 18px;
+    font-weight: normal;
     letter-spacing: 1px;
     padding: 4px 0 5px 25px;
-    border-bottom: 2px solid @rail;
+    border-bottom: 2px solid @canto;
     background-image:
-        linear-gradient(to right, @sea, @sea),
-        linear-gradient(to right, @sea, @sea),
-        linear-gradient(to right, @sea, @sea),
-        linear-gradient(to right, @sun, @sun);
+        linear-gradient(to right, @salvia, @salvia),
+        linear-gradient(to right, @salvia, @salvia),
+        linear-gradient(to right, @salvia, @salvia),
+        linear-gradient(to right, @malva, @malva);
     background-position: 0px 16px, 5px 12px, 10px 8px, 15px 4px;
     background-size: 3px 4px, 3px 8px, 3px 12px, 3px 16px;
     background-repeat: no-repeat;
@@ -62,14 +52,14 @@ window {
 
 /* Controles de dos alturas: reposo y pulsado. */
 button {
-    background: @tile;
-    color: @foam;
-    border: 2px solid @rail;
-    border-bottom-color: @deep;
-    border-right-color: @deep;
+    background: @placa;
+    color: @texto;
+    border: 2px solid @canto;
+    border-bottom-color: @borde;
+    border-right-color: @borde;
     padding: 7px 10px;
     min-height: 0;
-    box-shadow: inset 0 -2px @ink;
+    box-shadow: inset 0 -2px @base;
 }
 
 button label, button image, button arrow, button cellview {
@@ -77,35 +67,36 @@ button label, button image, button arrow, button cellview {
 }
 
 button:hover {
-    background: #35526a;
-    border-color: @sea;
+    background: mix(@placa, @canto, 0.35);
+    border-color: @salvia;
 }
 
 button:active, button:checked, button.primary {
-    background: @sea;
-    color: @deep;
-    border-color: #9ad5b9 #40796c #40796c #9ad5b9;
-    box-shadow: inset 0 -2px #539a86;
+    background: @salvia;
+    color: @borde;
+    border-color: @texto @canto @canto @texto;
+    box-shadow: inset 0 -2px @canto;
 }
 
 button.primary:hover, button:checked:hover {
-    background: #a4d9b8;
-    border-color: @foam;
+    color: @borde;
+    background: mix(@salvia, @texto, 0.5);
+    border-color: @texto;
 }
 
 button:active {
-    box-shadow: inset 2px 2px #40796c;
+    box-shadow: inset 2px 2px @canto;
 }
 
 button.danger {
-    color: #ffaaa1;
-    border-color: @coral;
-    background: #432d3b;
+    color: @rosa;
+    border-color: @rosa;
+    background: mix(@base, @rosa, 0.10);
 }
 
 button.danger:hover {
-    background: @coral;
-    color: @deep;
+    background: @rosa;
+    color: @borde;
 }
 
 button:disabled, checkbutton:disabled, entry:disabled, switch:disabled {
@@ -113,30 +104,30 @@ button:disabled, checkbutton:disabled, entry:disabled, switch:disabled {
 }
 
 button:focus, checkbutton:focus, switch:focus {
-    outline: 1px solid @sun;
+    outline: 1px solid @malva;
     outline-offset: -2px;
 }
 
 entry, combobox button {
-    background: @deep;
-    color: @foam;
-    border: 2px solid @rail;
-    box-shadow: inset 2px 2px #090f1b;
+    background: @borde;
+    color: @texto;
+    border: 2px solid @canto;
+    box-shadow: inset 2px 2px shade(@borde, 0.8);
     padding: 7px 8px;
-    caret-color: @sun;
+    caret-color: @malva;
 }
 
 entry:focus, combobox button:focus {
-    border-color: @sun;
+    border-color: @malva;
 }
 
 entry selection, text selection {
-    color: @deep;
-    background: @sun;
+    color: @borde;
+    background: @malva;
 }
 
 entry image, combobox button arrow {
-    color: @sea;
+    color: @salvia;
 }
 
 scrolledwindow, viewport {
@@ -150,8 +141,8 @@ scrollbar, scrollbar trough {
 }
 
 scrollbar slider {
-    background: @rail;
-    border: 1px solid @ink;
+    background: @canto;
+    border: 1px solid @base;
     min-height: 24px;
     min-width: 6px;
 }
@@ -162,35 +153,35 @@ scrollbar.horizontal slider {
 }
 
 scrollbar slider:hover, scrollbar slider:active {
-    background: @sea;
+    background: @salvia;
 }
 
 separator {
-    background: @rail;
+    background: @canto;
     min-height: 2px;
 }
 
 tooltip, menu, popover {
-    background: @ink;
-    color: @foam;
-    border: 2px solid @sea;
+    background: @base;
+    color: @texto;
+    border: 2px solid @salvia;
     padding: 5px;
 }
 
 tooltip label, menuitem label, popover label {
-    color: @foam;
+    color: @texto;
 }
 
 menuitem { padding: 6px 9px; }
-menuitem:hover { background: @tile; }
-menuitem:hover label { color: @sun; }
+menuitem:hover { background: @placa; }
+menuitem:hover label { color: @malva; }
 menuitem:disabled { opacity: 0.5; }
 
-.error { color: #ffaaa1; }
+.error { color: @rosa; }
 
 checkbutton {
     background: transparent;
-    color: @foam;
+    color: @texto;
     padding: 2px 0;
     border: none;
     box-shadow: none;
@@ -199,38 +190,38 @@ checkbutton {
 checkbutton check {
     min-width: 13px;
     min-height: 13px;
-    background: @deep;
-    color: @deep;
-    border: 2px solid @rail;
+    background: @borde;
+    color: @borde;
+    border: 2px solid @canto;
     padding: 0;
     box-shadow: none;
 }
 
-checkbutton:hover check { border-color: @sun; }
+checkbutton:hover check { border-color: @malva; }
 checkbutton check:checked {
-    background: @sea;
-    color: @deep;
-    border-color: @sea;
+    background: @salvia;
+    color: @borde;
+    border-color: @salvia;
 }
 
-.title { font-size: 22px; color: @sun; font-weight: bold; }
-.subtitle, .device-meta, .empty { color: @mist; }
+.title { font-size: 22px; color: @malva; font-weight: bold; }
+.subtitle, .device-meta, .empty { color: @suave; }
 .device-meta, .badge { font-size: 11px; }
 .device-row {
-    background: @tile;
+    background: @placa;
     padding: 12px;
-    border: 2px solid @rail;
+    border: 2px solid @canto;
     border-left-width: 4px;
-    box-shadow: inset 0 -2px @ink;
+    box-shadow: inset 0 -2px @base;
 }
-.device-row:hover { border-color: @sun; }
-.device-row.connected { border-left-color: @sea; background: #213e4a; }
-.device-row.connected image, .device-row.connected .device-name, .badge { color: @sea; }
-.device-name { font-size: 14px; font-weight: bold; color: @foam; }
+.device-row:hover { border-color: @malva; }
+.device-row.connected { border-left-color: @salvia; background: mix(@base, @salvia, 0.09); }
+.device-row.connected image, .device-row.connected .device-name, .badge { color: @salvia; }
+.device-name { font-size: 14px; font-weight: bold; color: @texto; }
 .empty { padding: 20px; }
 .muted { opacity: 0.7; }
-.device-meta.error { color: #ffaaa1; }
-window.bluetooth-dialog { background: @ink; }
+.device-meta.error { color: @rosa; }
+window.bluetooth-dialog { background: @base; }
 
 /* El control debe caber debajo de los botones sin añadir otra fila alta. */
 checkbutton.trust-toggle {
@@ -247,19 +238,19 @@ checkbutton.trust-toggle check {
     border-width: 1px;
 }
 checkbutton.trust-toggle label {
-    color: @mist;
+    color: @suave;
     font-size: 11px;
     margin: 0 0 0 6px;
     padding: 0;
 }
-checkbutton.trust-toggle:checked label { color: @sea; }
+checkbutton.trust-toggle:checked label { color: @salvia; }
 
 switch {
-    background: @deep;
-    border: 2px solid @rail;
+    background: @borde;
+    border: 2px solid @canto;
     box-shadow: none;
-    color: @mist;
+    color: @suave;
 }
-switch:checked { background: #285447; border-color: @sea; color: @foam; }
-switch slider { background: @mist; border: 2px solid @ink; box-shadow: none; }
-switch:checked slider { background: @sea; }
+switch:checked { background: mix(@base, @salvia, 0.3); border-color: @salvia; color: @texto; }
+switch slider { background: @suave; border: 2px solid @base; box-shadow: none; }
+switch:checked slider { background: @salvia; }

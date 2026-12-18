@@ -1,6 +1,5 @@
 -- Configuración de wildfly, migrada de Hyprlang a Lua para Hyprland 0.56.2.
--- Se conservan los valores del ZIP My_PC-config-20261023-173906.zip.
--- Los archivos .conf originales pueden quedarse como copia de seguridad.
+-- Los colores vienen de wild-themes; los monitores y el fondo son locales.
 
 -------------------
 -- MIS PROGRAMAS --
@@ -8,14 +7,15 @@
 local programs = {
     terminal = "alacritty",
     fileManager = 'python3 "$HOME/.config/wild-files-manager/main.py"',
-    menu = "wofi --show drun --allow-images --column 3",
+    menu = "wofi --show drun",
+    themes = [[python3 -B "$HOME/.config/wild-themes/main.py"]],
     workJetbrains = "/home/wildfly/Programas/JetBrains/jetbrains-toolbox",
     browser = "/home/wildfly/.local/bin/zen",
 }
 -- Alternativas que ya estaban desactivadas: firefox, helium-browser.
 
 ----------------------
--- ARCHIVOS INCLUIDOS --nemo
+-- ARCHIVOS INCLUIDOS --
 ----------------------
 -- Mismo orden que los source originales.
 -- Rutas explícitas: el punto de "config.d" forma parte del nombre de carpeta.
@@ -23,7 +23,6 @@ require("./config.d/windowrule.lua")
 require("./config.d/autostart.lua")
 require("./config.d/binds.lua")(programs)
 require("./config.d/layers.lua")
--- El tema y las reglas de wild-audio-panel estaban desactivados y siguen así.
 
 ---------------
 -- MONITORES --
@@ -47,18 +46,29 @@ hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 ------------------------
 -- APARIENCIA Y ENTRADA --
 ------------------------
+-- El primer inicio usa Mora. Solo leemos datos; el archivo generado no es Lua.
+local colors = { canto = "80668f", base = "39284c" }
+local palette = io.open(os.getenv("HOME") .. "/.config/wild-themes/current/palette.css", "r")
+if palette then
+    for line in palette:lines() do
+        local role, hex = line:match("^@define%-color%s+(%w+)%s+#(%x%x%x%x%x%x);")
+        if colors[role] then colors[role] = hex end
+    end
+    palette:close()
+end
+
 hl.config({
     general = {
         gaps_in = 5,
         gaps_out = 20,
         col = {
-            active_border = "rgba(f5bb69ff)",
-            inactive_border = "rgba(415976ff)",
+            active_border = "rgba(" .. colors.canto .. "ff)",
+            inactive_border = "rgba(" .. colors.base .. "ff)",
         },
         resize_on_border = true,
         extend_border_grab_area = 20,
         hover_icon_on_border = true,
-        border_size = 3,
+        border_size = 2,
         allow_tearing = false,
         layout = "dwindle",
     },

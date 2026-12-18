@@ -1,0 +1,14 @@
+{
+  "name": "Mora",
+  "colors": {
+    "borde": "#21172e",
+    "base": "#39284c",
+    "placa": "#4a365f",
+    "canto": "#80668f",
+    "malva": "#cfaddf",
+    "texto": "#f5ebeb",
+    "suave": "#c9b9d1",
+    "salvia": "#becfb9",
+    "rosa": "#efafbd"
+  }
+}

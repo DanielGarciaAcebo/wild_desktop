@@ -1,132 +1,152 @@
-/* Costa al anochecer · Waybar / GTK 3
- * La barra mide 30 px. El relieve interior no aumenta el alto de los módulos.
- */
-@define-color ink     #182337;
-@define-color deep    #101827;
-@define-color panel   #243650;
-@define-color rim     #415976;
-@define-color quiet   #B6C7CF;
-@define-color cream   #FFF0CC;
-@define-color sea     #77C5AB;
-@define-color gold    #F5BB69;
-@define-color coral   #F17D75;
-@define-color copper  #B97043;
+/* Wild · Waybar / 7 px */
+@import "../wild-themes/current/palette.css";
 
 * {
-    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", "Font Awesome 7 Free", "Font Awesome 6 Free", monospace;
-    font-size: 12px;
-    min-height: 0;
+    font-family: "Tiny5", "JetBrainsMono Nerd Font", "Symbols Nerd Font", "Font Awesome 7 Free", "Font Awesome 6 Free", monospace;
+    font-size: 16px;
+    font-weight: normal;
     min-width: 0;
+    min-height: 0;
     margin: 0;
     padding: 0;
     border: none;
     border-radius: 0;
-    text-shadow: none;
     box-shadow: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
     transition: none;
 }
 
-window#waybar {
-    background: @ink;
-    color: @cream;
-    border-bottom: 2px solid @deep;
-    box-shadow: inset 0 -2px @rim;
+window#waybar, window#waybar > box {
+    background: transparent;
+    color: @texto;
 }
 
-/* La información de sistema va sobre el fondo, sin cápsulas individuales. */
-#network, #cpu, #memory, #bluetooth, #pulseaudio, #mpd,
-#custom-spotify, #tray, #clock, #custom-power, #custom-reboot, #custom-suspend {
-    margin: 3px 0 5px;
-    padding: 0 8px;
+/* La flecha central ocupa las tres primeras capas.
+ * El resto son parejas de franjas con los extremos recortados.
+ * Al cambiar el número de escritorios, la franja se estira por el centro.
+ */
+.modules-left, .modules-center, .modules-right {
+    min-height: 32px;
+    padding: 0 36px 4px;
+    color: @texto;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-image:
+        linear-gradient(@malva, @malva),
+        linear-gradient(@malva, @malva),
+        linear-gradient(@malva, @malva),
+        linear-gradient(to right, @canto 0px, @canto 100%),
+        linear-gradient(to left, @canto 0px, @canto 100%),
+        linear-gradient(to right, @borde 0px, @borde 2px, @base 2px),
+        linear-gradient(to left, @borde 0px, @borde 2px, @base 2px),
+        linear-gradient(to right, transparent 7px, @borde 7px, @borde 9px, @base 9px),
+        linear-gradient(to left, transparent 7px, @borde 7px, @borde 9px, @base 9px),
+        linear-gradient(to right, transparent 14px, @borde 14px, @borde 16px, @base 16px),
+        linear-gradient(to left, transparent 14px, @borde 14px, @borde 16px, @base 16px),
+        linear-gradient(to right, transparent 21px, @borde 21px, @borde 23px, @base 23px),
+        linear-gradient(to left, transparent 21px, @borde 21px, @borde 23px, @base 23px),
+        linear-gradient(to right, transparent 28px, @borde 28px, @borde 30px, @base 30px),
+        linear-gradient(to left, transparent 28px, @borde 28px, @borde 30px, @base 30px),
+        linear-gradient(to right, transparent 35px, @borde 35px, @borde 37px, @placa 37px),
+        linear-gradient(to left, transparent 35px, @borde 35px, @borde 37px, @placa 37px),
+        linear-gradient(to right, transparent 35px, @borde 35px, @borde 100%),
+        linear-gradient(to left, transparent 35px, @borde 35px, @borde 100%);
+    background-size:
+        14px 2px, 10px 2px, 6px 2px, 51% 2px,
+        51% 2px, 51% 4px, 51% 4px, 51% 6px,
+        51% 6px, 51% 6px, 51% 6px, 51% 6px,
+        51% 6px, 51% 6px, 51% 6px, 51% 4px,
+        51% 4px, 51% 2px, 51% 2px;
+    background-position:
+        center 30px, center 32px, center 34px, left 0px,
+        right 0px, left 2px, right 2px, left 6px,
+        right 6px, left 12px, right 12px, left 18px,
+        right 18px, left 24px, right 24px, left 30px,
+        right 30px, left 34px, right 34px;
 }
 
+/* Red, procesador y memoria. Las cifras caben también al llegar a 100%. */
+#network, #cpu, #memory, #bluetooth, #mpd, #custom-spotify,
+#pulseaudio, #tray, #clock, #custom-power, #custom-reboot, #custom-suspend {
+    margin: 6px 0;
+    padding: 0 6px;
+}
 #network {
-    margin-left: 6px;
-    color: @sea;
-    box-shadow: inset 3px 0 @sea;
+    color: @salvia;
+    padding-left: 18px;
+    background-image:
+        linear-gradient(@salvia, @salvia),
+        linear-gradient(@salvia, @salvia),
+        linear-gradient(@salvia, @salvia);
+    background-size: 2px 4px, 2px 8px, 2px 12px;
+    background-position: 2px 12px, 6px 8px, 10px 4px;
+    background-repeat: no-repeat;
 }
-#network.disconnected, #network.disabled {
-    color: @coral;
-    box-shadow: inset 3px 0 @coral;
+#network.disconnected, #network.disabled, #network.linked {
+    background: none;
+    color: @rosa;
+    padding-left: 6px;
 }
-#cpu { color: @cream; }
-#memory { color: @quiet; box-shadow: inset 2px 0 @rim; }
-#cpu.warning, #memory.warning { color: @gold; }
-#cpu.critical, #memory.critical { color: @coral; }
+#cpu, #memory {
+    color: @texto;
+    min-width: 72px;
+    padding-left: 12px;
+    background-image: linear-gradient(@canto, @canto);
+    background-size: 2px 10px;
+    background-position: left center;
+    background-repeat: no-repeat;
+}
+#cpu.warning, #memory.warning { color: @malva; }
+#cpu.critical, #memory.critical { color: @rosa; }
 
-/* Teclas centrales. El relieve se invierte al pulsarlas. */
-#workspaces { margin: 3px 4px 5px; background: transparent; }
+/* El escritorio seleccionado se reconoce por la ficha y el color. */
+#workspaces { margin: 6px 0; background: transparent; }
 #workspaces button {
+    background: transparent;
+    color: @suave;
+    min-width: 16px;
     margin: 0 2px;
-    padding: 0 9px;
-    background: @panel;
-    color: @quiet;
-    box-shadow: inset 2px 2px @rim, inset -2px -2px @deep;
+    padding: 0 5px;
 }
-#workspaces button:hover {
-    background: @rim;
-    color: @cream;
-    box-shadow: inset 2px 2px @sea, inset -2px -2px @deep;
-}
+#workspaces button label { color: inherit; }
+#workspaces button:hover { color: @texto; background: @placa; }
 #workspaces button.active, #workspaces button.focused {
-    background: @gold;
-    color: @ink;
-    font-weight: bold;
-    box-shadow: inset 2px 2px @cream, inset -2px -2px @copper;
+    background: @malva;
+    color: @borde;
+    box-shadow: inset 0 -2px @canto;
 }
-#workspaces button.urgent {
-    background: @coral;
-    color: @deep;
-    box-shadow: inset 2px 2px @cream, inset -2px -2px #994852;
-}
-#workspaces button:active {
-    box-shadow: inset 2px 2px @deep, inset -2px -2px @rim;
-}
-#tray { padding: 0 5px; }
+#workspaces button.urgent { background: @rosa; color: @borde; }
+#tray { padding: 0 4px; }
 #tray > .passive { -gtk-icon-effect: dim; }
-#tray > .needs-attention { background: @coral; }
+#tray > .needs-attention { background: @rosa; }
 
-/* Sonido y reproducción: color fijo para cada estado, sin pulsos. */
-#bluetooth, #pulseaudio, #mpd, #custom-spotify.playing { color: @sea; }
+/* Reproducción y control. Solo el reloj lleva una ficha oscura. */
+#bluetooth, #custom-spotify, #mpd, #pulseaudio { color: @malva; }
+#bluetooth.connected, #custom-spotify.playing { color: @salvia; }
 #bluetooth.disabled, #bluetooth.off, #pulseaudio.muted,
-#custom-spotify.off, #custom-spotify.stopped { color: @quiet; }
-#custom-spotify.paused { color: @gold; }
-#custom-spotify.playing { box-shadow: inset 0 -2px @sea; }
-#bluetooth:hover, #pulseaudio:hover, #custom-spotify:hover {
-    background: @panel;
-    color: @cream;
-}
-
-/* clock#date y clock#time comparten id, pero Waybar distingue sus clases. */
-#clock.date { color: @quiet; }
+#custom-spotify.off, #custom-spotify.stopped { color: @suave; }
+#clock.date { color: @suave; }
 #clock.time {
-    background: @sea;
-    color: @deep;
-    font-weight: bold;
     padding: 0 9px;
-    box-shadow: inset 2px 2px #BDE4C4, inset -2px -2px #3E7B76;
+    color: @texto;
+    background: @placa;
 }
-#custom-power, #custom-reboot, #custom-suspend {
-    font-size: 13px;
-    min-width: 12px;
-    background: @panel;
-    box-shadow: inset 2px 2px @rim, inset -2px -2px @deep;
+#custom-power { color: @rosa; }
+#custom-reboot, #custom-suspend { color: @malva; }
+#bluetooth:hover, #pulseaudio:hover, #custom-spotify:hover,
+#custom-reboot:hover, #custom-suspend:hover {
+    background: @placa;
+    color: @texto;
 }
-#custom-power { color: @coral; }
-#custom-reboot { color: @gold; }
-#custom-suspend { color: @cream; margin-right: 6px; }
-#custom-power:hover { background: @coral; }
-#custom-reboot:hover { background: @gold; }
-#custom-suspend:hover { background: @sea; }
-#custom-power:hover, #custom-reboot:hover, #custom-suspend:hover {
-    color: @deep;
-    box-shadow: inset 2px 2px @cream, inset -2px -2px @deep;
-}
+#custom-power:hover { color: @borde; background: @rosa; }
 
-tooltip {
-    background: @ink;
-    color: @cream;
-    border: 2px solid @sea;
-    padding: 6px 8px;
+tooltip, menu {
+    background: @base;
+    color: @texto;
+    border: 2px solid @canto;
+    padding: 6px 10px;
 }
-tooltip label { color: @cream; }
+tooltip label, menuitem label { color: @texto; }
+menuitem { padding: 4px 8px; }
+menuitem:hover { background: @placa; }

@@ -43,12 +43,12 @@ def icon_button(icon, tooltip, callback):
 
 
 def load_css():
-    provider = Gtk.CssProvider()
-    provider.load_from_path(str(APP_DIR / "style.css"))
-    Gtk.StyleContext.add_provider_for_screen(
-        Gdk.Screen.get_default(), provider,
-        Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
-    )
+    theme_dir = APP_DIR.parent / "wild-themes"
+    if (theme_dir / "panel_theme.py").is_file():
+        sys.path.insert(0, str(theme_dir))
+        from panel_theme import PanelTheme
+
+        PanelTheme(APP_DIR / "style.css")
 
 
 class FileManagerWindow(Gtk.ApplicationWindow):

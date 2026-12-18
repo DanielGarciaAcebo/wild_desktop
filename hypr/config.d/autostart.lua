@@ -1,10 +1,12 @@
--- Equivalente de los 14 exec-once originales.
 -- hyprland.start se emite al iniciar la sesión, no al recargar la configuración.
--- Se conservan el orden, las esperas, los comandos repetidos y sus argumentos.
 hl.on("hyprland.start", function()
-    hl.exec_cmd("sleep 1 && waybar")
-
-    hl.exec_cmd("mako")
+    -- Antes de iniciar la barra y las notificaciones, prepara su paleta compartida.
+    hl.exec_cmd([[
+        python3 -B "$HOME/.config/wild-themes/main.py" --ensure
+        mako &
+        sleep 1
+        exec waybar
+    ]])
     hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
     hl.exec_cmd("gnome-keyring-daemon --start --components=secrets")
 

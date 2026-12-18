@@ -12,6 +12,8 @@ return function(programs)
     hl.bind(mainMod .. " + D", hl.dsp.exec_cmd([[bash -c "vesktop"]]))
     hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(programs.workJetbrains))
     hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(programs.menu))
+    hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(programs.themes))
+    hl.bind(mainMod .. " + CTRL + R", hl.dsp.exec_cmd(programs.themes .. " --siguiente"))
     hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 
     -- Captura de pantalla y cambio de fondo: mismos comandos y rutas.

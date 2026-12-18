@@ -3,6 +3,7 @@
 import gi
 import math
 import struct
+import sys
 import subprocess
 import threading
 import cairo
@@ -10,24 +11,22 @@ import random
 from pathlib import Path
 
 gi.require_version("Gtk", "3.0")
-from gi.repository import Gtk, Gdk, GLib
+gi.require_version("Gdk", "3.0")
+from gi.repository import Gtk, GLib
 
 from audio_controls import AudioControls
 
 
-APP_DIR = Path.home() / ".config" / "wild-audio-panel"
-CSS_FILE = APP_DIR / "style.css"
+APP_DIR = Path(__file__).resolve().parent
 
 
 def load_css():
-    provider = Gtk.CssProvider()
-    provider.load_from_path(str(CSS_FILE))
+    theme_dir = APP_DIR.parent / "wild-themes"
+    if (theme_dir / "panel_theme.py").is_file():
+        sys.path.insert(0, str(theme_dir))
+        from panel_theme import PanelTheme
 
-    Gtk.StyleContext.add_provider_for_screen(
-        Gdk.Screen.get_default(),
-        provider,
-        Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
-    )
+        PanelTheme(APP_DIR / "style.css")
 
 
 class AudioGraph(Gtk.DrawingArea):
@@ -58,6 +57,8 @@ class AudioGraph(Gtk.DrawingArea):
         self.latest_level = 0.0
         self.level_lock = threading.Lock()
 
+        self.connect("style-updated", self.update_colors)
+        self.update_colors(self)
         self.connect("draw", self.on_draw)
         self.connect("destroy", self.stop_audio)
 
@@ -214,6 +215,19 @@ class AudioGraph(Gtk.DrawingArea):
         cr.close_path()
 
 
+    def update_colors(self, widget):
+        # Consultar GTK solo al cambiar el estilo, no en cada fotograma.
+        context = widget.get_style_context()
+        foreground = context.get_color(Gtk.StateFlags.NORMAL)
+        self.colors = {}
+        for name in ("borde", "base", "malva", "rosa", "texto", "salvia"):
+            found, color = context.lookup_color(name)
+            if not found and name in ("borde", "base"):
+                found, color = context.lookup_color("theme_bg_color")
+            if not found:
+                color = foreground
+            self.colors[name] = (color.red, color.green, color.blue)
+
     def on_draw(self, widget, cr):
         width = self.get_allocated_width()
         height = self.get_allocated_height()
@@ -225,12 +239,12 @@ class AudioGraph(Gtk.DrawingArea):
         w, h = width - 28, height - 28
 
         # Fondo exterior.
-        cr.set_source_rgba(0.025, 0.01, 0.05, 0.95)
+        cr.set_source_rgba(*self.colors["borde"], 0.95)
         self.rounded_rect(cr, 0, 0, width, height, 18)
         cr.fill()
 
         # Fondo interior.
-        cr.set_source_rgba(0.06, 0.025, 0.10, 0.90)
+        cr.set_source_rgba(*self.colors["base"], 0.90)
         self.rounded_rect(cr, x, y, w, h, 14)
         cr.fill()
 
@@ -240,7 +254,7 @@ class AudioGraph(Gtk.DrawingArea):
 
         # Cuadrícula discreta.
         cr.set_line_width(1)
-        cr.set_source_rgba(0.85, 0.65, 1.0, 0.07)
+        cr.set_source_rgba(*self.colors["texto"], 0.07)
 
         for i in range(1, 4):
             grid_y = y + h * i / 4
@@ -257,20 +271,14 @@ class AudioGraph(Gtk.DrawingArea):
         gap = min(4.0, slot * 0.35)
         bar_w = slot - gap
 
-        # Violeta abajo, rosa en medio y lila claro arriba.
+        # Los colores de las barras siguen el tema activo.
         gradient = cairo.LinearGradient(
             0, bottom,
             0, bottom - available_h,
         )
-        gradient.add_color_stop_rgb(
-            0.0, 0.38, 0.12, 0.82
-        )
-        gradient.add_color_stop_rgb(
-            0.55, 0.88, 0.24, 0.78
-        )
-        gradient.add_color_stop_rgb(
-            1.0, 0.97, 0.76, 1.0
-        )
+        gradient.add_color_stop_rgb(0.0, *self.colors["malva"])
+        gradient.add_color_stop_rgb(0.55, *self.colors["rosa"])
+        gradient.add_color_stop_rgb(1.0, *self.colors["texto"])
 
         for i, value in enumerate(self.values):
             bar_x = x + 12 + i * slot + gap / 2
@@ -278,9 +286,7 @@ class AudioGraph(Gtk.DrawingArea):
             bar_y = bottom - bar_h
 
             # Halo alrededor de cada barra.
-            cr.set_source_rgba(
-                0.80, 0.20, 1.0, 0.12 * value
-            )
+            cr.set_source_rgba(*self.colors["malva"], 0.12 * value)
             self.rounded_rect(
                 cr,
                 bar_x - 2,
@@ -311,9 +317,7 @@ class AudioGraph(Gtk.DrawingArea):
                     - 3
                 )
 
-                cr.set_source_rgba(
-                    0.98, 0.85, 1.0, 0.85
-                )
+                cr.set_source_rgba(*self.colors["salvia"], 0.85)
                 cr.rectangle(
                     bar_x, peak_y, bar_w, 2
                 )
@@ -323,7 +327,7 @@ class AudioGraph(Gtk.DrawingArea):
 
         # Borde.
         cr.set_line_width(1)
-        cr.set_source_rgba(0.80, 0.40, 1.0, 0.30)
+        cr.set_source_rgba(*self.colors["malva"], 0.30)
         self.rounded_rect(cr, x, y, w, h, 14)
         cr.stroke()
 

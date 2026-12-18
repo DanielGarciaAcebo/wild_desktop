@@ -89,3 +89,24 @@
 !/xsettingsd/
 !/xsettingsd/xsettingsd.conf
 !/PIXEL-ART.md
+!/README.md
+
+# Wild: se versionan el gestor y los cuatro originales, nunca la selección local.
+!/wild-themes/
+!/wild-themes/main.py
+!/wild-themes/theme_manager.py
+!/wild-themes/panel_theme.py
+!/wild-themes/terminal.py
+!/wild-themes/extras.py
+!/wild-themes/EXTRAS.md
+!/wild-themes/preview.html
+!/wild-themes/themes/
+!/wild-themes/themes/mora.json
+!/wild-themes/themes/lavanda.json
+!/wild-themes/themes/malva.json
+!/wild-themes/themes/berenjena.json
+!/wild-themes/fonts/
+!/wild-themes/fonts/Tiny5-Regular.ttf
+!/wild-themes/fonts/OFL.txt
+!/wild-themes/tests/
+!/wild-themes/tests/test_themes.py

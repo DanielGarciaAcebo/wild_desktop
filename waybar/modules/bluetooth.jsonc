@@ -1,5 +1,7 @@
 {
     "bluetooth": {
+        "format-connected": "BT {num_connections}",
+        "format-connected-battery": "BT {num_connections}",
         "format-on": "",
         "format-disabled": "",
         "tooltip-format": "{status}",

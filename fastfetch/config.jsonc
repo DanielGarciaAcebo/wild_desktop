@@ -5,15 +5,15 @@
       "right": 3
     },
     "color": {
-      "1": "cyan",
-      "2": "light_yellow"
+      "1": "magenta",
+      "2": "green"
     }
   },
   "display": {
     "separator": "  →  ",
     "color": {
-      "keys": "cyan",
-      "title": "light_yellow"
+      "keys": "magenta",
+      "title": "light_green"
     }
   },
   "modules": [

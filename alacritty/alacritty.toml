@@ -25,30 +25,6 @@ style = { shape = "Block", blinking = "On" }
 unfocused_hollow = true
 thickness = 0.15
 
-[colors.primary]
-background = "#101827"
-foreground = "#fff0cc"
-
-[colors.normal]
-black   = "#182337"
-red     = "#f17d75"
-green   = "#77c5ab"
-yellow  = "#f5bb69"
-blue    = "#81abd2"
-magenta = "#ce9baf"
-cyan    = "#78c5cd"
-white   = "#d7e1d8"
-
-[colors.bright]
-black   = "#607892"
-red     = "#ff9b82"
-green   = "#a4dfac"
-yellow  = "#ffda91"
-blue    = "#a7ceeb"
-magenta = "#eeb4bc"
-cyan    = "#a3dfd8"
-white   = "#fff0cc"
-
 # Copiar/pegar al estilo terminal (Ctrl+Shift+C/V)
 [[keyboard.bindings]]
 key = "C"
@@ -83,6 +59,5 @@ mods = "Control"
 action = "ResetFontSize"
 
 [general]
-# ~/.config/alacritty/alacritty.toml
-
+import = ["~/.config/wild-themes/current/alacritty.toml"]
 live_config_reload = true

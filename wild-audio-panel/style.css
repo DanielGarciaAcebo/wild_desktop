@@ -1,18 +1,7 @@
-/* Costa al anochecer · Audio · GTK 3
- * Paleta compartida; cada panel se puede usar por separado. */
-@define-color ink   #182337;
-@define-color deep  #0d1627;
-@define-color deck  #203149;
-@define-color tile  #293e56;
-@define-color rail  #4d6980;
-@define-color foam  #fff0cc;
-@define-color mist  #bacfd5;
-@define-color sea   #77c5ab;
-@define-color sun   #f5bb69;
-@define-color coral #f17d75;
+/* Wild · Audio · GTK 3. Colores de wild-themes/panel_theme.py. */
 
 * {
-    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", "Symbols Nerd Font", monospace;
     font-size: 12px;
     border-radius: 0;
     text-shadow: none;
@@ -20,42 +9,43 @@
 }
 
 window {
-    color: @foam;
+    color: @texto;
     background: transparent;
 }
 
 /* Doble marco de consola y sombra sin desenfoque. */
 .panel {
-    background: rgba(24, 35, 55, 0.95);
-    color: @foam;
-    border: 2px solid @sea;
+    background: alpha(@base, 0.95);
+    color: @texto;
+    border: 2px solid @malva;
     padding: 18px;
-    box-shadow: 0 0 0 3px @deep, 4px 4px 0 3px @deep,
-                inset 0 0 0 3px @ink, inset 0 0 0 5px @rail;
+    box-shadow: 0 0 0 3px @borde, 4px 4px 0 3px @borde,
+                inset 0 0 0 3px @base, inset 0 0 0 5px @canto;
 }
 
 .card {
-    background: @deck;
-    color: @foam;
+    background: mix(@base, @placa, 0.35);
+    color: @texto;
     padding: 12px;
-    border: 2px solid @rail;
-    box-shadow: inset 0 -2px @ink, 3px 3px @deep;
+    border: 2px solid @canto;
+    box-shadow: inset 0 -2px @base, 3px 3px @borde;
 }
 
 /* Pictograma hecho con bloques: no necesitas instalar una fuente de iconos. */
 .section-title {
-    color: @sun;
-    font-size: 15px;
-    font-weight: bold;
+    color: @malva;
+    font-family: "Tiny5", "JetBrainsMono Nerd Font", monospace;
+    font-size: 18px;
+    font-weight: normal;
     letter-spacing: 1px;
     padding: 4px 0 5px 25px;
-    border-bottom: 2px solid @rail;
+    border-bottom: 2px solid @canto;
     background-image:
-        linear-gradient(to right, @sea, @sea),
-        linear-gradient(to right, @sea, @sea),
-        linear-gradient(to right, @sun, @sun),
-        linear-gradient(to right, @sea, @sea),
-        linear-gradient(to right, @sea, @sea);
+        linear-gradient(to right, @salvia, @salvia),
+        linear-gradient(to right, @salvia, @salvia),
+        linear-gradient(to right, @malva, @malva),
+        linear-gradient(to right, @salvia, @salvia),
+        linear-gradient(to right, @salvia, @salvia);
     background-position: 0px 10px, 4px 6px, 8px 3px, 12px 8px, 16px 10px;
     background-size: 2px 6px, 2px 14px, 2px 20px, 2px 10px, 2px 6px;
     background-repeat: no-repeat;
@@ -63,14 +53,14 @@ window {
 
 /* Controles de dos alturas: reposo y pulsado. */
 button {
-    background: @tile;
-    color: @foam;
-    border: 2px solid @rail;
-    border-bottom-color: @deep;
-    border-right-color: @deep;
+    background: @placa;
+    color: @texto;
+    border: 2px solid @canto;
+    border-bottom-color: @borde;
+    border-right-color: @borde;
     padding: 7px 10px;
     min-height: 0;
-    box-shadow: inset 0 -2px @ink;
+    box-shadow: inset 0 -2px @base;
 }
 
 button label, button image, button arrow, button cellview {
@@ -78,35 +68,36 @@ button label, button image, button arrow, button cellview {
 }
 
 button:hover {
-    background: #35526a;
-    border-color: @sea;
+    background: mix(@placa, @canto, 0.35);
+    border-color: @salvia;
 }
 
 button:active, button:checked, button.primary {
-    background: @sea;
-    color: @deep;
-    border-color: #9ad5b9 #40796c #40796c #9ad5b9;
-    box-shadow: inset 0 -2px #539a86;
+    background: @salvia;
+    color: @borde;
+    border-color: @texto @canto @canto @texto;
+    box-shadow: inset 0 -2px @canto;
 }
 
 button.primary:hover, button:checked:hover {
-    background: #a4d9b8;
-    border-color: @foam;
+    color: @borde;
+    background: mix(@salvia, @texto, 0.5);
+    border-color: @texto;
 }
 
 button:active {
-    box-shadow: inset 2px 2px #40796c;
+    box-shadow: inset 2px 2px @canto;
 }
 
 button.danger {
-    color: #ffaaa1;
-    border-color: @coral;
-    background: #432d3b;
+    color: @rosa;
+    border-color: @rosa;
+    background: mix(@base, @rosa, 0.10);
 }
 
 button.danger:hover {
-    background: @coral;
-    color: @deep;
+    background: @rosa;
+    color: @borde;
 }
 
 button:disabled, checkbutton:disabled, entry:disabled, switch:disabled {
@@ -114,30 +105,30 @@ button:disabled, checkbutton:disabled, entry:disabled, switch:disabled {
 }
 
 button:focus, checkbutton:focus, switch:focus {
-    outline: 1px solid @sun;
+    outline: 1px solid @malva;
     outline-offset: -2px;
 }
 
 entry, combobox button {
-    background: @deep;
-    color: @foam;
-    border: 2px solid @rail;
-    box-shadow: inset 2px 2px #090f1b;
+    background: @borde;
+    color: @texto;
+    border: 2px solid @canto;
+    box-shadow: inset 2px 2px shade(@borde, 0.8);
     padding: 7px 8px;
-    caret-color: @sun;
+    caret-color: @malva;
 }
 
 entry:focus, combobox button:focus {
-    border-color: @sun;
+    border-color: @malva;
 }
 
 entry selection, text selection {
-    color: @deep;
-    background: @sun;
+    color: @borde;
+    background: @malva;
 }
 
 entry image, combobox button arrow {
-    color: @sea;
+    color: @salvia;
 }
 
 scrolledwindow, viewport {
@@ -151,8 +142,8 @@ scrollbar, scrollbar trough {
 }
 
 scrollbar slider {
-    background: @rail;
-    border: 1px solid @ink;
+    background: @canto;
+    border: 1px solid @base;
     min-height: 24px;
     min-width: 6px;
 }
@@ -163,35 +154,35 @@ scrollbar.horizontal slider {
 }
 
 scrollbar slider:hover, scrollbar slider:active {
-    background: @sea;
+    background: @salvia;
 }
 
 separator {
-    background: @rail;
+    background: @canto;
     min-height: 2px;
 }
 
 tooltip, menu, popover {
-    background: @ink;
-    color: @foam;
-    border: 2px solid @sea;
+    background: @base;
+    color: @texto;
+    border: 2px solid @salvia;
     padding: 5px;
 }
 
 tooltip label, menuitem label, popover label {
-    color: @foam;
+    color: @texto;
 }
 
 menuitem { padding: 6px 9px; }
-menuitem:hover { background: @tile; }
-menuitem:hover label { color: @sun; }
+menuitem:hover { background: @placa; }
+menuitem:hover label { color: @malva; }
 menuitem:disabled { opacity: 0.5; }
 
-.error { color: #ffaaa1; }
+.error { color: @rosa; }
 
 checkbutton {
     background: transparent;
-    color: @foam;
+    color: @texto;
     padding: 2px 0;
     border: none;
     box-shadow: none;
@@ -200,51 +191,51 @@ checkbutton {
 checkbutton check {
     min-width: 13px;
     min-height: 13px;
-    background: @deep;
-    color: @deep;
-    border: 2px solid @rail;
+    background: @borde;
+    color: @borde;
+    border: 2px solid @canto;
     padding: 0;
     box-shadow: none;
 }
 
-checkbutton:hover check { border-color: @sun; }
+checkbutton:hover check { border-color: @malva; }
 checkbutton check:checked {
-    background: @sea;
-    color: @deep;
-    border-color: @sea;
+    background: @salvia;
+    color: @borde;
+    border-color: @salvia;
 }
 
-/* No se modifica la gráfica: la pinta Cairo en main.py. */
+/* La gráfica usa los mismos colores desde Cairo en main.py. */
 .left-column { min-width: 330px; }
 .right-column { min-width: 560px; }
-.title { font-size: 22px; color: @sun; font-weight: bold; }
+.title { font-size: 22px; color: @malva; font-weight: bold; }
 .info, .source-row {
-    background: @tile;
-    border: 2px solid @rail;
-    border-left: 4px solid @sea;
+    background: @placa;
+    border: 2px solid @canto;
+    border-left: 4px solid @salvia;
     padding: 10px;
-    box-shadow: 2px 2px @deep;
+    box-shadow: 2px 2px @borde;
 }
 .sources-box { padding: 3px 6px 5px 2px; }
-.source-row:hover { border-color: @sea; }
-.source-name { color: @foam; font-weight: bold; font-size: 14px; }
-.source-media { color: @mist; font-size: 11px; }
+.source-row:hover { border-color: @salvia; }
+.source-name { color: @texto; font-weight: bold; font-size: 14px; }
+.source-media { color: @suave; font-size: 11px; }
 .source-row.muted {
-    background: @ink;
-    border-color: @rail;
-    border-left-color: @coral;
+    background: @base;
+    border-color: @canto;
+    border-left-color: @rosa;
 }
-.source-row.muted .source-name, .muted scale value { color: #ffaaa1; }
-.muted button { border-left-color: @coral; }
+.source-row.muted .source-name, .muted scale value { color: @rosa; }
+.muted button { border-left-color: @rosa; }
 
 /* Pestañas y controles dentro de la columna izquierda. */
 notebook.tabs, notebook.tabs > stack {
-    background: @ink;
-    color: @foam;
+    background: @base;
+    color: @texto;
     border: none;
 }
 notebook.tabs header {
-    background: @deep;
+    background: @borde;
     border: none;
     box-shadow: none;
     padding: 0;
@@ -253,39 +244,39 @@ notebook.tabs tab {
     min-height: 0;
     padding: 7px 9px;
     margin: 0;
-    background: @tile;
-    box-shadow: inset 0 -2px @rail;
+    background: @placa;
+    box-shadow: inset 0 -2px @canto;
     border: none;
 }
-notebook.tabs tab label { color: @mist; }
-notebook.tabs tab:hover label { color: @foam; }
-notebook.tabs tab:checked { background: @sun; box-shadow: inset 0 -2px #bd8042; }
-notebook.tabs tab:checked label { color: @deep; font-weight: bold; }
+notebook.tabs tab label { color: @suave; }
+notebook.tabs tab:hover label { color: @texto; }
+notebook.tabs tab:checked { background: @malva; box-shadow: inset 0 -2px @canto; }
+notebook.tabs tab:checked label { color: @borde; font-weight: bold; }
 .tab-page { padding: 9px; }
 
 /* Vúmetro por segmentos de 10 px; se conserva el control continuo. */
-scale value { color: @sun; font-weight: bold; }
+scale value { color: @malva; font-weight: bold; }
 scale trough {
-    border: 1px solid @deep;
+    border: 1px solid @borde;
     box-shadow: none;
-    background: @deep;
+    background: @borde;
     min-height: 8px;
 }
 scale highlight {
-    background-color: @sea;
-    background-image: linear-gradient(to right, @sea 0%, @sea 80%, @deep 80%, @deep 100%);
+    background-color: @salvia;
+    background-image: linear-gradient(to right, @salvia 0%, @salvia 80%, @borde 80%, @borde 100%);
     background-size: 10px 100%;
     background-repeat: repeat-x;
     border: none;
     box-shadow: none;
 }
-.muted scale highlight { background: @rail; }
+.muted scale highlight { background: @canto; }
 scale slider {
     min-width: 12px;
     min-height: 16px;
     margin: -5px;
-    background: @sun;
-    border: 2px solid @deep;
-    box-shadow: inset 2px 2px @foam;
+    background: @malva;
+    border: 2px solid @borde;
+    box-shadow: inset 2px 2px @texto;
 }
-scale slider:hover, scale:focus slider { background: @foam; }
+scale slider:hover, scale:focus slider { background: @texto; }

@@ -1,102 +1,74 @@
-/* Costa al anochecer · Wofi / GTK 3
- * Los dibujos se componen de rectángulos planos, sin recursos externos.
- */
-@define-color ink     #182337;
-@define-color deep    #101827;
-@define-color panel   #243650;
-@define-color rim     #415976;
-@define-color quiet   #B6C7CF;
-@define-color cream   #FFF0CC;
-@define-color sea     #77C5AB;
-@define-color gold    #F5BB69;
-@define-color coral   #F17D75;
-@define-color copper  #B97043;
+@define-color borde --wofi-color0;
+@define-color base --wofi-color1;
+@define-color placa --wofi-color2;
+@define-color canto --wofi-color3;
+@define-color malva --wofi-color4;
+@define-color texto --wofi-color5;
+@define-color suave --wofi-color6;
+@define-color salvia --wofi-color7;
+@define-color rosa --wofi-color8;
 
 * {
-    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
-    font-size: 14px;
+    font-family: "Tiny5", "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
+    font-size: 13px;
+    font-weight: normal;
+    min-height: 0;
     border-radius: 0;
     text-shadow: none;
+    box-shadow: none;
     transition: none;
 }
-
 window#window {
-    background: @deep;
-    color: @cream;
-    border: 3px solid @deep;
+    background: @borde;
+    border: 2px solid @borde;
+    color: @texto;
 }
-
-/* Sol de cinco escalones y tres reflejos sobre el mar. Cada capa de color
- * usa dos paradas iguales para pintar un píxel rectangular, sin degradados.
- */
 #outer-box {
-    padding: 52px 22px 22px;
-    background-color: @ink;
+    padding: 18px 12px 12px;
+    border: 2px solid @canto;
+    background-color: @base;
     background-image:
-        linear-gradient(@gold, @gold), linear-gradient(@gold, @gold),
-        linear-gradient(@gold, @gold), linear-gradient(@coral, @coral),
-        linear-gradient(@coral, @coral), linear-gradient(@sea, @sea),
-        linear-gradient(@gold, @gold), linear-gradient(@coral, @coral),
-        linear-gradient(@rim, @rim);
-    background-size:
-        12px 3px, 24px 3px, 30px 3px, 36px 3px, 42px 3px,
-        102px 3px, 30px 3px, 12px 3px, 100% 2px;
-    background-position:
-        50% 11px, 50% 14px, 50% 17px, 50% 20px, 50% 23px,
-        50% 29px, 50% 35px, 50% 41px, 50% 29px;
+        linear-gradient(@malva, @malva), linear-gradient(@malva, @malva),
+        linear-gradient(@malva, @malva), linear-gradient(@malva, @malva);
+    background-size: 49px 3px, 35px 3px, 21px 3px, 7px 3px;
+    background-position: center 0px, center 3px, center 6px, center 9px;
     background-repeat: no-repeat;
-    border: 2px solid @sea;
-    box-shadow: inset 3px 3px @rim, inset -3px -3px @deep;
 }
-
+#input, #input * { font-size: 14px; color: @texto; }
 #input {
-    padding: 9px 14px;
-    margin: 0 3px;
-    font-size: 16px;
-    background: @deep;
-    color: @cream;
-    caret-color: @gold;
-    border: 2px solid @rim;
-    box-shadow: inset 3px 3px #0B1120, inset -2px -2px @panel;
+    background: @borde;
+    border: 1px solid @canto;
+    padding: 6px 10px;
+    margin: 0 2px;
+    caret-color: @malva;
 }
-#input:focus { border-color: @sea; }
-#input selection { background: @gold; color: @ink; }
-#input image { color: @sea; }
-
+#input:focus { border-color: @malva; }
+#input image { color: @malva; }
+#input selection { background: @malva; color: @borde; }
 #scroll, #inner-box, #expander-box, #expander-button {
     background: transparent;
     border: none;
-    box-shadow: none;
 }
-#inner-box { margin-top: 12px; }
-/* Conservar tres columnas e iconos de 28 px; el cursor nunca desplaza el texto. */
+#inner-box { margin-top: 7px; }
 #entry {
-    margin: 3px;
-    padding: 7px 10px 7px 29px;
-    background: @panel;
-    color: @cream;
+    background: @placa;
+    margin: 2px;
+    padding: 5px 7px 5px 20px;
     border: none;
     outline: none;
-    box-shadow: inset 2px 2px @rim, inset -2px -2px @deep;
 }
-#img { margin-right: 10px; }
-#text { color: @cream; }
-#entry:hover {
-    background: #304864;
-    box-shadow: inset 3px 0 @sea, inset 0 -2px @deep;
-}
-
-/* Cursor de selección en forma de flecha escalonada de 12 × 21 px. */
+#img { margin-right: 7px; }
+#text { color: @texto; }
+#entry:hover { background: @borde; }
 #entry:selected {
-    background-color: @gold;
+    background-color: @malva;
     background-image:
-        linear-gradient(@ink, @ink), linear-gradient(@ink, @ink),
-        linear-gradient(@ink, @ink), linear-gradient(@ink, @ink);
-    background-size: 3px 21px, 3px 15px, 3px 9px, 3px 3px;
-    background-position: 9px 50%, 12px 50%, 15px 50%, 18px 50%;
+        linear-gradient(@borde, @borde), linear-gradient(@borde, @borde),
+        linear-gradient(@borde, @borde), linear-gradient(@borde, @borde);
+    background-size: 2px 14px, 2px 10px, 2px 6px, 2px 2px;
+    background-position: 6px center, 8px center, 10px center, 12px center;
     background-repeat: no-repeat;
-    color: @deep;
-    box-shadow: inset 3px 3px @cream, inset -3px -3px @copper;
+    color: @borde;
 }
-#entry:selected #text, #text:selected { color: @deep; }
+#entry:selected #text, #text:selected { color: @borde; }
 #entry:selected #img { background: transparent; }

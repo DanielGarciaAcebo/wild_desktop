@@ -1,0 +1,14 @@
+{
+  "name": "Lavanda",
+  "colors": {
+    "borde": "#32273d",
+    "base": "#504560",
+    "placa": "#5c4d6e",
+    "canto": "#9180a5",
+    "malva": "#e5cef2",
+    "texto": "#fff6ef",
+    "suave": "#e5dbeb",
+    "salvia": "#d8e6ce",
+    "rosa": "#ffd0ce"
+  }
+}
