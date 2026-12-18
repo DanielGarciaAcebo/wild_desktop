@@ -3,7 +3,7 @@
 WINIT_UNIX_BACKEND = "wayland"
 
 [window]
-opacity = 0.5
+opacity = 0.94
 padding = { x = 10, y = 10 }
 dynamic_padding = true
 decorations = "None"
@@ -21,33 +21,33 @@ bold_italic = { family = "JetBrainsMono Nerd Font", style = "Bold Italic" }
 size = 11.0
 
 [cursor]
-style = { shape = "Beam", blinking = "On" }
+style = { shape = "Block", blinking = "On" }
 unfocused_hollow = true
 thickness = 0.15
 
 [colors.primary]
-background = "#000000"   # Negro
-foreground = "#d0a8ff"   # Morado claro para o texto principal
+background = "#101827"
+foreground = "#fff0cc"
 
 [colors.normal]
-black   = "#000000"
-red     = "#800080"   # Morado forte
-green   = "#a020f0"   # Púrpura máis brillante
-yellow  = "#ba55d3"   # Orquídea
-blue    = "#9932cc"   # Purple medio
-magenta = "#da70d6"   # Orchid claro
-cyan    = "#ee82ee"   # Violet
-white   = "#d8bfd8"   # Thistle
+black   = "#182337"
+red     = "#f17d75"
+green   = "#77c5ab"
+yellow  = "#f5bb69"
+blue    = "#81abd2"
+magenta = "#ce9baf"
+cyan    = "#78c5cd"
+white   = "#d7e1d8"
 
 [colors.bright]
-black   = "#2e003e"
-red     = "#a020f0"
-green   = "#b57edc"
-yellow  = "#dda0dd"
-blue    = "#ba55d3"
-magenta = "#ff77ff"
-cyan    = "#e0b0ff"
-white   = "#f8e8ff"
+black   = "#607892"
+red     = "#ff9b82"
+green   = "#a4dfac"
+yellow  = "#ffda91"
+blue    = "#a7ceeb"
+magenta = "#eeb4bc"
+cyan    = "#a3dfd8"
+white   = "#fff0cc"
 
 # Copiar/pegar al estilo terminal (Ctrl+Shift+C/V)
 [[keyboard.bindings]]

@@ -1,64 +1,102 @@
-/* ~/.config/wofi/style.css */
+/* Costa al anochecer · Wofi / GTK 3
+ * Los dibujos se componen de rectángulos planos, sin recursos externos.
+ */
+@define-color ink     #182337;
+@define-color deep    #101827;
+@define-color panel   #243650;
+@define-color rim     #415976;
+@define-color quiet   #B6C7CF;
+@define-color cream   #FFF0CC;
+@define-color sea     #77C5AB;
+@define-color gold    #F5BB69;
+@define-color coral   #F17D75;
+@define-color copper  #B97043;
 
-/* Paleta */
-@define-color bg rgba(0, 0, 0, 0.35);
-@define-color surface rgba(12, 12, 18, 0.80);
-@define-color surface2 rgba(22, 22, 32, 0.85);
-@define-color border rgba(190, 90, 255, 0.35);
-@define-color accent rgba(190, 90, 255, 0.35);
-@define-color text #EDE7F6;
-@define-color muted rgba(237, 231, 246, 0.72);
-
-#window {
-  background-color: @bg;
+* {
+    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
+    font-size: 14px;
+    border-radius: 0;
+    text-shadow: none;
+    transition: none;
 }
 
+window#window {
+    background: @deep;
+    color: @cream;
+    border: 3px solid @deep;
+}
+
+/* Sol de cinco escalones y tres reflejos sobre el mar. Cada capa de color
+ * usa dos paradas iguales para pintar un píxel rectangular, sin degradados.
+ */
 #outer-box {
-  background: transparent;
-  padding: 24px;
+    padding: 52px 22px 22px;
+    background-color: @ink;
+    background-image:
+        linear-gradient(@gold, @gold), linear-gradient(@gold, @gold),
+        linear-gradient(@gold, @gold), linear-gradient(@coral, @coral),
+        linear-gradient(@coral, @coral), linear-gradient(@sea, @sea),
+        linear-gradient(@gold, @gold), linear-gradient(@coral, @coral),
+        linear-gradient(@rim, @rim);
+    background-size:
+        12px 3px, 24px 3px, 30px 3px, 36px 3px, 42px 3px,
+        102px 3px, 30px 3px, 12px 3px, 100% 2px;
+    background-position:
+        50% 11px, 50% 14px, 50% 17px, 50% 20px, 50% 23px,
+        50% 29px, 50% 35px, 50% 41px, 50% 29px;
+    background-repeat: no-repeat;
+    border: 2px solid @sea;
+    box-shadow: inset 3px 3px @rim, inset -3px -3px @deep;
 }
 
 #input {
-  background-color: @surface;
-  color: @text;
-  border: 1px solid @border;
-  border-radius: 14px;
-  padding: 10px 12px;
-  font-family: "JetBrainsMono Nerd Font", monospace;
-  font-size: 16px;
+    padding: 9px 14px;
+    margin: 0 3px;
+    font-size: 16px;
+    background: @deep;
+    color: @cream;
+    caret-color: @gold;
+    border: 2px solid @rim;
+    box-shadow: inset 3px 3px #0B1120, inset -2px -2px @panel;
 }
+#input:focus { border-color: @sea; }
+#input selection { background: @gold; color: @ink; }
+#input image { color: @sea; }
 
-#inner-box {
-  margin-top: 14px;
-  background: transparent;
+#scroll, #inner-box, #expander-box, #expander-button {
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
-
+#inner-box { margin-top: 12px; }
+/* Conservar tres columnas e iconos de 28 px; el cursor nunca desplaza el texto. */
 #entry {
-  background-color: transparent;
-  border-radius: 12px;
-  padding: 10px 12px;
+    margin: 3px;
+    padding: 7px 10px 7px 29px;
+    background: @panel;
+    color: @cream;
+    border: none;
+    outline: none;
+    box-shadow: inset 2px 2px @rim, inset -2px -2px @deep;
+}
+#img { margin-right: 10px; }
+#text { color: @cream; }
+#entry:hover {
+    background: #304864;
+    box-shadow: inset 3px 0 @sea, inset 0 -2px @deep;
 }
 
+/* Cursor de selección en forma de flecha escalonada de 12 × 21 px. */
 #entry:selected {
-  background-color: @accent;
+    background-color: @gold;
+    background-image:
+        linear-gradient(@ink, @ink), linear-gradient(@ink, @ink),
+        linear-gradient(@ink, @ink), linear-gradient(@ink, @ink);
+    background-size: 3px 21px, 3px 15px, 3px 9px, 3px 3px;
+    background-position: 9px 50%, 12px 50%, 15px 50%, 18px 50%;
+    background-repeat: no-repeat;
+    color: @deep;
+    box-shadow: inset 3px 3px @cream, inset -3px -3px @copper;
 }
-
-#img {
-  margin-right: 10px;
-}
-
-#text {
-  color: @muted;
-  font-family: "JetBrainsMono Nerd Font", monospace;
-  font-size: 14px;
-}
-
-#entry:selected #text {
-  color: @text;
-}
-
-/* Si alguna vez reactivas actions, esto evita el “botón raro” destacando */
-#expander-box, #expander-button {
-  background: transparent;
-  border: none;
-}
+#entry:selected #text, #text:selected { color: @deep; }
+#entry:selected #img { background: transparent; }

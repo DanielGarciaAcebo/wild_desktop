@@ -1,142 +1,291 @@
+/* Costa al anochecer · Audio · GTK 3
+ * Paleta compartida; cada panel se puede usar por separado. */
+@define-color ink   #182337;
+@define-color deep  #0d1627;
+@define-color deck  #203149;
+@define-color tile  #293e56;
+@define-color rail  #4d6980;
+@define-color foam  #fff0cc;
+@define-color mist  #bacfd5;
+@define-color sea   #77c5ab;
+@define-color sun   #f5bb69;
+@define-color coral #f17d75;
+
 * {
-    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
     font-size: 12px;
-    color: #f8e8ff;
-}
-
-.panel {
-    background: rgba(10, 0, 20, 0.72);
-    border: 1px solid rgba(255, 119, 255, 0.75);
-    border-radius: 24px;
-    box-shadow: 0 0 28px rgba(160, 32, 240, 0.55);
-    padding: 22px;
-}
-
-.title {
-    font-size: 22px;
-    font-weight: bold;
-    color: #ff77ff;
-}
-
-.info {
-    background: rgba(46, 0, 62, 0.45);
-    border: 1px solid rgba(186, 85, 211, 0.45);
-    border-radius: 16px;
-    padding: 14px;
-}
-
-button {
-    background: rgba(160, 32, 240, 0.35);
-    border: 1px solid rgba(255, 119, 255, 0.7);
-    border-radius: 14px;
-    padding: 8px 14px;
-}
-
-button:hover {
-    background: rgba(160, 32, 240, 0.55);
-}
-
-.left-column {
-    min-width: 330px;
-}
-
-.right-column {
-    min-width: 560px;
-}
-
-.tabs {
-    background: transparent;
-}
-
-.tab-page {
-    padding: 10px;
-}
-
-.card {
-    background: rgba(30, 0, 48, 0.44);
-    border: 1px solid rgba(186, 85, 211, 0.42);
-    border-radius: 18px;
-    padding: 13px;
-}
-
-.section-title {
-    font-size: 15px;
-    font-weight: bold;
-    color: #e0b0ff;
-}
-
-.sources-box {
-    padding: 4px;
-}
-
-.source-row {
-    background: rgba(46, 0, 62, 0.38);
-    border: 1px solid rgba(186, 85, 211, 0.32);
-    border-radius: 14px;
-    padding: 12px;
-}
-
-.source-row:hover {
-    border-color: rgba(255, 119, 255, 0.68);
-    background: rgba(68, 0, 88, 0.45);
-}
-
-.source-name {
-    font-size: 14px;
-    font-weight: bold;
-    color: #ff77ff;
-}
-
-.source-media {
-    font-size: 11px;
-    color: rgba(248, 232, 255, 0.68);
-}
-
-.source-row.muted {
-    opacity: 0.58;
-    border-color: rgba(255, 119, 255, 0.18);
-}
-
-.source-row.muted .source-name {
-    color: rgba(224, 176, 255, 0.55);
+    border-radius: 0;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
 }
 
 window {
+    color: @foam;
     background: transparent;
 }
 
-notebook {
-    background: rgba(20, 0, 34, 0.25);
-    border-radius: 14px;
+/* Doble marco de consola y sombra sin desenfoque. */
+.panel {
+    background: rgba(24, 35, 55, 0.95);
+    color: @foam;
+    border: 2px solid @sea;
+    padding: 18px;
+    box-shadow: 0 0 0 3px @deep, 4px 4px 0 3px @deep,
+                inset 0 0 0 3px @ink, inset 0 0 0 5px @rail;
 }
 
-notebook tab {
-    background: rgba(46, 0, 62, 0.55);
-    border: 1px solid rgba(186, 85, 211, 0.35);
-    border-radius: 10px;
-    padding: 6px 10px;
+.card {
+    background: @deck;
+    color: @foam;
+    padding: 12px;
+    border: 2px solid @rail;
+    box-shadow: inset 0 -2px @ink, 3px 3px @deep;
 }
 
-notebook tab:checked {
-    background: rgba(160, 32, 240, 0.45);
-    border-color: rgba(255, 119, 255, 0.75);
+/* Pictograma hecho con bloques: no necesitas instalar una fuente de iconos. */
+.section-title {
+    color: @sun;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 4px 0 5px 25px;
+    border-bottom: 2px solid @rail;
+    background-image:
+        linear-gradient(to right, @sea, @sea),
+        linear-gradient(to right, @sea, @sea),
+        linear-gradient(to right, @sun, @sun),
+        linear-gradient(to right, @sea, @sea),
+        linear-gradient(to right, @sea, @sea);
+    background-position: 0px 10px, 4px 6px, 8px 3px, 12px 8px, 16px 10px;
+    background-size: 2px 6px, 2px 14px, 2px 20px, 2px 10px, 2px 6px;
+    background-repeat: no-repeat;
 }
 
+/* Controles de dos alturas: reposo y pulsado. */
+button {
+    background: @tile;
+    color: @foam;
+    border: 2px solid @rail;
+    border-bottom-color: @deep;
+    border-right-color: @deep;
+    padding: 7px 10px;
+    min-height: 0;
+    box-shadow: inset 0 -2px @ink;
+}
+
+button label, button image, button arrow, button cellview {
+    color: inherit;
+}
+
+button:hover {
+    background: #35526a;
+    border-color: @sea;
+}
+
+button:active, button:checked, button.primary {
+    background: @sea;
+    color: @deep;
+    border-color: #9ad5b9 #40796c #40796c #9ad5b9;
+    box-shadow: inset 0 -2px #539a86;
+}
+
+button.primary:hover, button:checked:hover {
+    background: #a4d9b8;
+    border-color: @foam;
+}
+
+button:active {
+    box-shadow: inset 2px 2px #40796c;
+}
+
+button.danger {
+    color: #ffaaa1;
+    border-color: @coral;
+    background: #432d3b;
+}
+
+button.danger:hover {
+    background: @coral;
+    color: @deep;
+}
+
+button:disabled, checkbutton:disabled, entry:disabled, switch:disabled {
+    opacity: 0.53;
+}
+
+button:focus, checkbutton:focus, switch:focus {
+    outline: 1px solid @sun;
+    outline-offset: -2px;
+}
+
+entry, combobox button {
+    background: @deep;
+    color: @foam;
+    border: 2px solid @rail;
+    box-shadow: inset 2px 2px #090f1b;
+    padding: 7px 8px;
+    caret-color: @sun;
+}
+
+entry:focus, combobox button:focus {
+    border-color: @sun;
+}
+
+entry selection, text selection {
+    color: @deep;
+    background: @sun;
+}
+
+entry image, combobox button arrow {
+    color: @sea;
+}
+
+scrolledwindow, viewport {
+    background: transparent;
+    border: none;
+}
+
+scrollbar, scrollbar trough {
+    background: transparent;
+    border: none;
+}
+
+scrollbar slider {
+    background: @rail;
+    border: 1px solid @ink;
+    min-height: 24px;
+    min-width: 6px;
+}
+
+scrollbar.horizontal slider {
+    min-height: 6px;
+    min-width: 24px;
+}
+
+scrollbar slider:hover, scrollbar slider:active {
+    background: @sea;
+}
+
+separator {
+    background: @rail;
+    min-height: 2px;
+}
+
+tooltip, menu, popover {
+    background: @ink;
+    color: @foam;
+    border: 2px solid @sea;
+    padding: 5px;
+}
+
+tooltip label, menuitem label, popover label {
+    color: @foam;
+}
+
+menuitem { padding: 6px 9px; }
+menuitem:hover { background: @tile; }
+menuitem:hover label { color: @sun; }
+menuitem:disabled { opacity: 0.5; }
+
+.error { color: #ffaaa1; }
+
+checkbutton {
+    background: transparent;
+    color: @foam;
+    padding: 2px 0;
+    border: none;
+    box-shadow: none;
+}
+
+checkbutton check {
+    min-width: 13px;
+    min-height: 13px;
+    background: @deep;
+    color: @deep;
+    border: 2px solid @rail;
+    padding: 0;
+    box-shadow: none;
+}
+
+checkbutton:hover check { border-color: @sun; }
+checkbutton check:checked {
+    background: @sea;
+    color: @deep;
+    border-color: @sea;
+}
+
+/* No se modifica la gráfica: la pinta Cairo en main.py. */
+.left-column { min-width: 330px; }
+.right-column { min-width: 560px; }
+.title { font-size: 22px; color: @sun; font-weight: bold; }
+.info, .source-row {
+    background: @tile;
+    border: 2px solid @rail;
+    border-left: 4px solid @sea;
+    padding: 10px;
+    box-shadow: 2px 2px @deep;
+}
+.sources-box { padding: 3px 6px 5px 2px; }
+.source-row:hover { border-color: @sea; }
+.source-name { color: @foam; font-weight: bold; font-size: 14px; }
+.source-media { color: @mist; font-size: 11px; }
+.source-row.muted {
+    background: @ink;
+    border-color: @rail;
+    border-left-color: @coral;
+}
+.source-row.muted .source-name, .muted scale value { color: #ffaaa1; }
+.muted button { border-left-color: @coral; }
+
+/* Pestañas y controles dentro de la columna izquierda. */
+notebook.tabs, notebook.tabs > stack {
+    background: @ink;
+    color: @foam;
+    border: none;
+}
+notebook.tabs header {
+    background: @deep;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+notebook.tabs tab {
+    min-height: 0;
+    padding: 7px 9px;
+    margin: 0;
+    background: @tile;
+    box-shadow: inset 0 -2px @rail;
+    border: none;
+}
+notebook.tabs tab label { color: @mist; }
+notebook.tabs tab:hover label { color: @foam; }
+notebook.tabs tab:checked { background: @sun; box-shadow: inset 0 -2px #bd8042; }
+notebook.tabs tab:checked label { color: @deep; font-weight: bold; }
+.tab-page { padding: 9px; }
+
+/* Vúmetro por segmentos de 10 px; se conserva el control continuo. */
+scale value { color: @sun; font-weight: bold; }
 scale trough {
-    background: rgba(12, 0, 24, 0.72);
-    border-radius: 999px;
+    border: 1px solid @deep;
+    box-shadow: none;
+    background: @deep;
     min-height: 8px;
 }
-
 scale highlight {
-    background: rgba(255, 119, 255, 0.82);
-    border-radius: 999px;
+    background-color: @sea;
+    background-image: linear-gradient(to right, @sea 0%, @sea 80%, @deep 80%, @deep 100%);
+    background-size: 10px 100%;
+    background-repeat: repeat-x;
+    border: none;
+    box-shadow: none;
 }
-
+.muted scale highlight { background: @rail; }
 scale slider {
-    background: #e0b0ff;
-    border: 1px solid rgba(255, 119, 255, 0.8);
-    border-radius: 999px;
-    min-width: 14px;
-    min-height: 14px;
+    min-width: 12px;
+    min-height: 16px;
+    margin: -5px;
+    background: @sun;
+    border: 2px solid @deep;
+    box-shadow: inset 2px 2px @foam;
 }
+scale slider:hover, scale:focus slider { background: @foam; }

@@ -1,200 +1,265 @@
-/* Wild Bluetooth Panel: la misma paleta violeta y rosa del panel de audio. */
+/* Costa al anochecer · Bluetooth · GTK 3
+ * Paleta compartida; cada panel se puede usar por separado. */
+@define-color ink   #182337;
+@define-color deep  #0d1627;
+@define-color deck  #203149;
+@define-color tile  #293e56;
+@define-color rail  #4d6980;
+@define-color foam  #fff0cc;
+@define-color mist  #bacfd5;
+@define-color sea   #77c5ab;
+@define-color sun   #f5bb69;
+@define-color coral #f17d75;
+
 * {
-    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
     font-size: 12px;
-    color: #f8e8ff;
+    border-radius: 0;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
 }
 
 window {
+    color: @foam;
     background: transparent;
 }
 
+/* Doble marco de consola y sombra sin desenfoque. */
 .panel {
-    background: rgba(10, 0, 20, 0.94);
-    border: 1px solid rgba(255, 119, 255, 0.75);
-    border-radius: 24px;
-    box-shadow: 0 0 22px rgba(160, 32, 240, 0.32);
-    padding: 22px;
-}
-
-.title {
-    font-size: 24px;
-    font-weight: bold;
-    color: #ff77ff;
-}
-
-.subtitle, .device-meta {
-    color: rgba(248, 232, 255, 0.72);
+    background: rgba(24, 35, 55, 0.96);
+    color: @foam;
+    border: 2px solid @sea;
+    padding: 18px;
+    box-shadow: 0 0 0 3px @deep, 4px 4px 0 3px @deep,
+                inset 0 0 0 3px @ink, inset 0 0 0 5px @rail;
 }
 
 .card {
-    background: rgba(30, 0, 48, 0.62);
-    border: 1px solid rgba(186, 85, 211, 0.42);
-    border-radius: 18px;
-    padding: 16px;
+    background: @deck;
+    color: @foam;
+    padding: 14px;
+    border: 2px solid @rail;
+    box-shadow: inset 0 -2px @ink, 3px 3px @deep;
 }
 
+/* Pictograma hecho con bloques: no necesitas instalar una fuente de iconos. */
 .section-title {
+    color: @sun;
     font-size: 15px;
     font-weight: bold;
-    color: #e0b0ff;
+    letter-spacing: 1px;
+    padding: 4px 0 5px 25px;
+    border-bottom: 2px solid @rail;
+    background-image:
+        linear-gradient(to right, @sea, @sea),
+        linear-gradient(to right, @sea, @sea),
+        linear-gradient(to right, @sea, @sea),
+        linear-gradient(to right, @sun, @sun);
+    background-position: 0px 16px, 5px 12px, 10px 8px, 15px 4px;
+    background-size: 3px 4px, 3px 8px, 3px 12px, 3px 16px;
+    background-repeat: no-repeat;
 }
 
-.device-row {
-    background: rgba(46, 0, 62, 0.42);
-    border: 1px solid rgba(186, 85, 211, 0.32);
-    border-radius: 14px;
-    padding: 14px;
-}
-
-.device-row:hover {
-    background: rgba(68, 0, 88, 0.48);
-    border-color: rgba(255, 119, 255, 0.68);
-}
-
-.device-row.connected {
-    border-color: rgba(131, 225, 199, 0.68);
-}
-
-.device-name {
-    font-size: 14px;
-    font-weight: bold;
-    color: #ffb0ef;
-}
-
-.device-meta {
-    font-size: 11px;
-}
-
-.badge {
-    color: #9be9d1;
-    font-size: 11px;
-}
-
-.empty {
-    padding: 24px;
-    color: rgba(248, 232, 255, 0.72);
-}
-
-.muted {
-    opacity: 0.65;
-}
-
-.error {
-    color: #ffb6bd;
-}
-
+/* Controles de dos alturas: reposo y pulsado. */
 button {
-    background: rgba(160, 32, 240, 0.24);
-    border: 1px solid rgba(255, 119, 255, 0.55);
-    border-radius: 12px;
-    padding: 8px 12px;
+    background: @tile;
+    color: @foam;
+    border: 2px solid @rail;
+    border-bottom-color: @deep;
+    border-right-color: @deep;
+    padding: 7px 10px;
+    min-height: 0;
+    box-shadow: inset 0 -2px @ink;
+}
+
+button label, button image, button arrow, button cellview {
+    color: inherit;
 }
 
 button:hover {
-    background: rgba(160, 32, 240, 0.46);
+    background: #35526a;
+    border-color: @sea;
 }
 
-button.primary {
-    background: rgba(160, 32, 240, 0.52);
-    border-color: #ff77ff;
+button:active, button:checked, button.primary {
+    background: @sea;
+    color: @deep;
+    border-color: #9ad5b9 #40796c #40796c #9ad5b9;
+    box-shadow: inset 0 -2px #539a86;
+}
+
+button.primary:hover, button:checked:hover {
+    background: #a4d9b8;
+    border-color: @foam;
+}
+
+button:active {
+    box-shadow: inset 2px 2px #40796c;
 }
 
 button.danger {
-    color: #ffc2cd;
-    border-color: rgba(255, 151, 171, 0.48);
+    color: #ffaaa1;
+    border-color: @coral;
+    background: #432d3b;
 }
 
-button:disabled {
-    opacity: 0.45;
+button.danger:hover {
+    background: @coral;
+    color: @deep;
+}
+
+button:disabled, checkbutton:disabled, entry:disabled, switch:disabled {
+    opacity: 0.53;
+}
+
+button:focus, checkbutton:focus, switch:focus {
+    outline: 1px solid @sun;
+    outline-offset: -2px;
 }
 
 entry, combobox button {
-    background: rgba(12, 0, 24, 0.85);
-    border: 1px solid rgba(186, 85, 211, 0.5);
-    border-radius: 10px;
-    padding: 8px;
-    caret-color: #ff77ff;
+    background: @deep;
+    color: @foam;
+    border: 2px solid @rail;
+    box-shadow: inset 2px 2px #090f1b;
+    padding: 7px 8px;
+    caret-color: @sun;
 }
 
-entry:focus {
-    border-color: #ff77ff;
+entry:focus, combobox button:focus {
+    border-color: @sun;
 }
 
-checkbutton check {
-    background: rgba(12, 0, 24, 0.85);
-    border: 1px solid rgba(186, 85, 211, 0.7);
-    border-radius: 4px;
-    min-width: 15px;
-    min-height: 15px;
+entry selection, text selection {
+    color: @deep;
+    background: @sun;
 }
 
-checkbutton check:checked {
-    background: #9e36c8;
-    color: #ffffff;
+entry image, combobox button arrow {
+    color: @sea;
 }
 
-switch {
-    background: #30153e;
-    border-radius: 16px;
+scrolledwindow, viewport {
+    background: transparent;
+    border: none;
 }
 
-switch:checked {
-    background: #963bc3;
-}
-
-switch slider {
-    background: #ead2f3;
-    border-radius: 14px;
+scrollbar, scrollbar trough {
+    background: transparent;
+    border: none;
 }
 
 scrollbar slider {
-    background: rgba(224, 176, 255, 0.42);
-    border-radius: 6px;
-    min-width: 6px;
+    background: @rail;
+    border: 1px solid @ink;
     min-height: 24px;
+    min-width: 6px;
 }
 
-window.bluetooth-dialog {
-    background: #1a0829;
+scrollbar.horizontal slider {
+    min-height: 6px;
+    min-width: 24px;
 }
 
-tooltip {
-    background: #251033;
-    border: 1px solid #89529c;
-    border-radius: 8px;
+scrollbar slider:hover, scrollbar slider:active {
+    background: @sea;
 }
 
-/* Control de confianza compacto, con espacio entre el check y su texto. */
+separator {
+    background: @rail;
+    min-height: 2px;
+}
+
+tooltip, menu, popover {
+    background: @ink;
+    color: @foam;
+    border: 2px solid @sea;
+    padding: 5px;
+}
+
+tooltip label, menuitem label, popover label {
+    color: @foam;
+}
+
+menuitem { padding: 6px 9px; }
+menuitem:hover { background: @tile; }
+menuitem:hover label { color: @sun; }
+menuitem:disabled { opacity: 0.5; }
+
+.error { color: #ffaaa1; }
+
+checkbutton {
+    background: transparent;
+    color: @foam;
+    padding: 2px 0;
+    border: none;
+    box-shadow: none;
+}
+
+checkbutton check {
+    min-width: 13px;
+    min-height: 13px;
+    background: @deep;
+    color: @deep;
+    border: 2px solid @rail;
+    padding: 0;
+    box-shadow: none;
+}
+
+checkbutton:hover check { border-color: @sun; }
+checkbutton check:checked {
+    background: @sea;
+    color: @deep;
+    border-color: @sea;
+}
+
+.title { font-size: 22px; color: @sun; font-weight: bold; }
+.subtitle, .device-meta, .empty { color: @mist; }
+.device-meta, .badge { font-size: 11px; }
+.device-row {
+    background: @tile;
+    padding: 12px;
+    border: 2px solid @rail;
+    border-left-width: 4px;
+    box-shadow: inset 0 -2px @ink;
+}
+.device-row:hover { border-color: @sun; }
+.device-row.connected { border-left-color: @sea; background: #213e4a; }
+.device-row.connected image, .device-row.connected .device-name, .badge { color: @sea; }
+.device-name { font-size: 14px; font-weight: bold; color: @foam; }
+.empty { padding: 20px; }
+.muted { opacity: 0.7; }
+.device-meta.error { color: #ffaaa1; }
+window.bluetooth-dialog { background: @ink; }
+
+/* El control debe caber debajo de los botones sin añadir otra fila alta. */
 checkbutton.trust-toggle {
     min-width: 0;
     min-height: 0;
     padding: 0;
     margin: 0;
-    border: none;
-    background: transparent;
-    box-shadow: none;
 }
-
 checkbutton.trust-toggle check {
     min-width: 12px;
     min-height: 12px;
     padding: 0;
     margin: 0;
-    border: 1px solid rgba(186, 85, 211, 0.7);
-    border-radius: 3px;
-    background: rgba(12, 0, 24, 0.85);
-    box-shadow: none;
+    border-width: 1px;
 }
-
-checkbutton.trust-toggle check:checked {
-    background: #9e36c8;
-    color: #ffffff;
-}
-
 checkbutton.trust-toggle label {
+    color: @mist;
     font-size: 11px;
+    margin: 0 0 0 6px;
     padding: 0;
-    margin: 0;
-    margin-left: 6px;
 }
+checkbutton.trust-toggle:checked label { color: @sea; }
+
+switch {
+    background: @deep;
+    border: 2px solid @rail;
+    box-shadow: none;
+    color: @mist;
+}
+switch:checked { background: #285447; border-color: @sea; color: @foam; }
+switch slider { background: @mist; border: 2px solid @ink; box-shadow: none; }
+switch:checked slider { background: @sea; }

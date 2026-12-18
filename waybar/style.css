@@ -1,120 +1,132 @@
-/* ===== Palette (negro + morado/rosa oscuro) ===== */
-@define-color bg0 rgba(10, 10, 14, 0.70);      /* barra */
-@define-color bg1 rgba(18, 14, 28, 0.80);      /* módulos */
-@define-color border rgba(157, 78, 221, 0.60); /* línea / borde */
-@define-color accent #9d4edd;                  /* morado */
-@define-color accent2 #f72585;                 /* rosa */
-@define-color text #eee9ff;
-@define-color text2 rgba(238, 233, 255, 0.72);
-@define-color danger #ff4d6d;
+/* Costa al anochecer · Waybar / GTK 3
+ * La barra mide 30 px. El relieve interior no aumenta el alto de los módulos.
+ */
+@define-color ink     #182337;
+@define-color deep    #101827;
+@define-color panel   #243650;
+@define-color rim     #415976;
+@define-color quiet   #B6C7CF;
+@define-color cream   #FFF0CC;
+@define-color sea     #77C5AB;
+@define-color gold    #F5BB69;
+@define-color coral   #F17D75;
+@define-color copper  #B97043;
 
 * {
-  font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", "Font Awesome 6 Free", monospace;
-  font-size: 12px;
-  border: none;
-  border-radius: 0;
-  min-height: 0;
-  padding: 0;
-  margin: 0;
+    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", "Font Awesome 7 Free", "Font Awesome 6 Free", monospace;
+    font-size: 12px;
+    min-height: 0;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    text-shadow: none;
+    box-shadow: none;
+    transition: none;
 }
 
 window#waybar {
-  background: @bg0;
-  color: @text;
-  border-bottom: 2px solid @border;
+    background: @ink;
+    color: @cream;
+    border-bottom: 2px solid @deep;
+    box-shadow: inset 0 -2px @rim;
 }
 
-/* ===== Common pill style for modules ===== */
-#network, #cpu, #memory, #mpd, #bluetooth, #pulseaudio,
-#clock, #tray, #custom-power, #custom-reboot, #custom-suspend {
-  background: @bg1;
-  margin: 5px 4px;
-  padding: 0 10px;
-  border-radius: 12px;
+/* La información de sistema va sobre el fondo, sin cápsulas individuales. */
+#network, #cpu, #memory, #bluetooth, #pulseaudio, #mpd,
+#custom-spotify, #tray, #clock, #custom-power, #custom-reboot, #custom-suspend {
+    margin: 3px 0 5px;
+    padding: 0 8px;
 }
 
-/* Tooltips */
-tooltip {
-  background: rgba(10, 10, 14, 0.95);
-  border: 1px solid @border;
-  border-radius: 12px;
+#network {
+    margin-left: 6px;
+    color: @sea;
+    box-shadow: inset 3px 0 @sea;
 }
-tooltip label { color: @text; }
-
-/* ===== Workspaces ===== */
-/* En Hyprland suele funcionar con .active (no .focused) :contentReference[oaicite:1]{index=1} */
-#workspaces {
-  margin: 5px 6px;
-  background: transparent;
+#network.disconnected, #network.disabled {
+    color: @coral;
+    box-shadow: inset 3px 0 @coral;
 }
+#cpu { color: @cream; }
+#memory { color: @quiet; box-shadow: inset 2px 0 @rim; }
+#cpu.warning, #memory.warning { color: @gold; }
+#cpu.critical, #memory.critical { color: @coral; }
 
+/* Teclas centrales. El relieve se invierte al pulsarlas. */
+#workspaces { margin: 3px 4px 5px; background: transparent; }
 #workspaces button {
-  background: transparent;
-  color: @text2;
-  margin: 0 2px;
-  padding: 0 8px;
-  border-radius: 12px;
+    margin: 0 2px;
+    padding: 0 9px;
+    background: @panel;
+    color: @quiet;
+    box-shadow: inset 2px 2px @rim, inset -2px -2px @deep;
 }
-
 #workspaces button:hover {
-  background: rgba(157, 78, 221, 0.16);
-  color: @text;
+    background: @rim;
+    color: @cream;
+    box-shadow: inset 2px 2px @sea, inset -2px -2px @deep;
 }
-
-#workspaces button.active {
-  background: @bg1;
-  color: @text;
-  box-shadow: inset 0 -2px 0 @accent;
+#workspaces button.active, #workspaces button.focused {
+    background: @gold;
+    color: @ink;
+    font-weight: bold;
+    box-shadow: inset 2px 2px @cream, inset -2px -2px @copper;
 }
-
 #workspaces button.urgent {
-  background: rgba(247, 37, 133, 0.18);
-  color: @accent2;
-  box-shadow: inset 0 -2px 0 @accent2;
+    background: @coral;
+    color: @deep;
+    box-shadow: inset 2px 2px @cream, inset -2px -2px #994852;
+}
+#workspaces button:active {
+    box-shadow: inset 2px 2px @deep, inset -2px -2px @rim;
+}
+#tray { padding: 0 5px; }
+#tray > .passive { -gtk-icon-effect: dim; }
+#tray > .needs-attention { background: @coral; }
+
+/* Sonido y reproducción: color fijo para cada estado, sin pulsos. */
+#bluetooth, #pulseaudio, #mpd, #custom-spotify.playing { color: @sea; }
+#bluetooth.disabled, #bluetooth.off, #pulseaudio.muted,
+#custom-spotify.off, #custom-spotify.stopped { color: @quiet; }
+#custom-spotify.paused { color: @gold; }
+#custom-spotify.playing { box-shadow: inset 0 -2px @sea; }
+#bluetooth:hover, #pulseaudio:hover, #custom-spotify:hover {
+    background: @panel;
+    color: @cream;
 }
 
-/* ===== Module states ===== */
-#network.disconnected { color: @danger; }
-#pulseaudio.muted { color: @text2; }
-
-/* ===== Power buttons (que se note que son botones) ===== */
-/* Los custom/<name> se estilizan como #custom-name :contentReference[oaicite:2]{index=2} */
+/* clock#date y clock#time comparten id, pero Waybar distingue sus clases. */
+#clock.date { color: @quiet; }
+#clock.time {
+    background: @sea;
+    color: @deep;
+    font-weight: bold;
+    padding: 0 9px;
+    box-shadow: inset 2px 2px #BDE4C4, inset -2px -2px #3E7B76;
+}
 #custom-power, #custom-reboot, #custom-suspend {
-  padding: 0 12px;
-  font-size: 13px;
+    font-size: 13px;
+    min-width: 12px;
+    background: @panel;
+    box-shadow: inset 2px 2px @rim, inset -2px -2px @deep;
 }
-#custom-power { color: @accent2; }
-#custom-reboot { color: @accent; }
-#custom-suspend { color: @text; }
-
+#custom-power { color: @coral; }
+#custom-reboot { color: @gold; }
+#custom-suspend { color: @cream; margin-right: 6px; }
+#custom-power:hover { background: @coral; }
+#custom-reboot:hover { background: @gold; }
+#custom-suspend:hover { background: @sea; }
 #custom-power:hover, #custom-reboot:hover, #custom-suspend:hover {
-  background: rgba(157, 78, 221, 0.20);
+    color: @deep;
+    box-shadow: inset 2px 2px @cream, inset -2px -2px @deep;
 }
 
-/* ====== Module Spotify ======  */
-#custom-spotify {
-  padding: 0 10px;
-  margin: 0 6px;
-  background: rgba(0,0,0,0.25);
-  border-radius: 10px;
-  color: #d946ef; /* rosa/morado */
+tooltip {
+    background: @ink;
+    color: @cream;
+    border: 2px solid @sea;
+    padding: 6px 8px;
 }
-
-#custom-spotify.off {
-  opacity: 0.35;
-}
-
-#custom-spotify.paused,
-#custom-spotify.stopped {
-  opacity: 0.75;
-}
-
-#custom-spotify.playing {
-  animation: spotifyPulse 1.1s ease-in-out infinite;
-}
-
-@keyframes spotifyPulse {
-  0%   { opacity: 0.55; }
-  50%  { opacity: 1.0; }
-  100% { opacity: 0.55; }
-}
+tooltip label { color: @cream; }
