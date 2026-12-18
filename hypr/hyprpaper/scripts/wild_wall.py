@@ -12,8 +12,7 @@ import time
 
 from pixel_transition import EFFECTS, run
 
-WALLS = Path(os.environ.get("WILD_WALL_DIR") or Path.home() / "HDD/walls").expanduser()
-PACK = WALLS / "Wild-Pixel"
+WALLS = Path(os.environ.get("WILD_WALL_DIR") or Path.home() / "HDD/walls/Wild-Pixel").expanduser()
 CACHE = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
 CURRENT = CACHE / "hyprpaper-current"
 LAST = CACHE / "wild-wall-effect"
@@ -37,10 +36,9 @@ def images(folder):
 
 
 def collections():
-    choices = {"Todos los fondos": WALLS}
-    if PACK.is_dir():
-        choices["Wild Pixel · Todas las colecciones"] = PACK
-        for path in sorted(PACK.iterdir()):
+    choices = {"Wild Pixel · Todas las colecciones": WALLS}
+    if WALLS.is_dir():
+        for path in sorted(WALLS.iterdir()):
             if path.is_dir() and path.name[:2].isdigit():
                 label = path.name.replace("-", " ").title()
                 choices[label] = path
@@ -118,7 +116,7 @@ def main():
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--menu", action="store_true", help="Elegir una colección con Wofi")
     source.add_argument("--fondo", type=Path, help="Mostrar esta imagen una vez")
-    source.add_argument("--todos", action="store_true", help="Volver a mezclar toda la carpeta")
+    source.add_argument("--todos", action="store_true", help="Mezclar todas las colecciones de Wild Pixel")
     parser.add_argument("--efecto", choices=(*EFFECTS, "ninguno"), help="Forzar un efecto esta vez")
     parser.add_argument("--prueba", action="store_true", help="Mostrar la selección sin cambiar nada")
     args = parser.parse_args()
@@ -142,6 +140,8 @@ def main():
             folder = WALLS
         if args.fondo:
             path = args.fondo.expanduser().absolute()
+            if not path.resolve().is_relative_to(WALLS.resolve()):
+                raise ValueError(f"Elige una imagen de {WALLS}.")
             if not path.is_file() or path.suffix.lower() not in EXTENSIONS:
                 raise ValueError(f"Archivo no disponible o extensión no admitida: {path}")
             if any(c in str(path) for c in ",\r\n"):

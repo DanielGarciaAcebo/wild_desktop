@@ -31,8 +31,7 @@ hyprctl configerrors
 Usa **Super + Mayús + F1** para seleccionar una colección. Se aplica una
 imagen y se recuerda la carpeta para los cambios siguientes. Esc cancela.
 
-- **Todos los fondos**: toda la carpeta `~/HDD/walls`, incluidas subcarpetas.
-- **Wild Pixel · Todas las colecciones**: solo los fondos de `~/HDD/walls/Wild-Pixel`.
+- **Wild Pixel · Todas las colecciones**: los 45 fondos de `~/HDD/walls/Wild-Pixel`. Es el ajuste inicial.
 - **Colección numerada**: solo los tres fondos de esa obra. Si añades imágenes
   al mismo directorio, también entran en la rotación.
 
@@ -49,7 +48,7 @@ fondo="$HOME/.config/hypr/hyprpaper/scripts/random_wall.sh"
 "$fondo" --efecto rombo
 "$fondo" --efecto mosaico
 "$fondo" --efecto ninguno
-"$fondo" --todos         # Incluye de nuevo los fondos antiguos
+"$fondo" --todos         # Mezcla de nuevo las 15 colecciones de Wild Pixel
 hyprctl hyprpaper listactive
 ```
 
@@ -64,7 +63,10 @@ cortina y termina el proceso.
 envía a cada uno su orden de [Hyprpaper](https://wiki.hypr.land/hypr-ecosystem/user/hyprpaper/).
 Omite rutas con comas o saltos de línea y admite espacios. La última imagen,
 el efecto y la carpeta se guardan en la caché del usuario. Si cambias de
-disco, ajusta `WALLS` o define `WILD_WALL_DIR` en la sesión.
+disco, ajusta `WALLS` o define `WILD_WALL_DIR` en la sesión y adapta la ruta
+de arranque en `hyprpaper.conf`.
 
-Las imágenes no se añaden a Git. Puedes eliminar solo la carpeta
-`Wild-Pixel` y la selección volverá a la carpeta general.
+Al arrancar, Hyprpaper carga Ciudad de Lágrimas hasta que el selector elige
+una imagen de la colección activa. Al despertar, se usa la misma selección.
+La carpeta superior no se recorre, incluso si falta el paquete. Las imágenes
+anteriores se conservan en el disco y quedan fuera de la rotación.
