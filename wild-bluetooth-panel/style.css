@@ -1,8 +1,9 @@
 /* Wild · Bluetooth · GTK 3. Colores de wild-themes/panel_theme.py. */
 
 * {
-    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", "Symbols Nerd Font", monospace;
-    font-size: 12px;
+    font-family: "Tiny5", "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
+    font-size: 16px;
+    font-weight: normal;
     border-radius: 0;
     text-shadow: none;
     -gtk-icon-shadow: none;
@@ -34,9 +35,6 @@ window {
 /* Pictograma hecho con bloques: no necesitas instalar una fuente de iconos. */
 .section-title {
     color: @malva;
-    font-family: "Tiny5", "JetBrainsMono Nerd Font", monospace;
-    font-size: 18px;
-    font-weight: normal;
     letter-spacing: 1px;
     padding: 4px 0 5px 25px;
     border-bottom: 2px solid @canto;
@@ -204,9 +202,8 @@ checkbutton check:checked {
     border-color: @salvia;
 }
 
-.title { font-size: 22px; color: @malva; font-weight: bold; }
+.title { color: @malva; }
 .subtitle, .device-meta, .empty { color: @suave; }
-.device-meta, .badge { font-size: 11px; }
 .device-row {
     background: @placa;
     padding: 12px;
@@ -217,7 +214,7 @@ checkbutton check:checked {
 .device-row:hover { border-color: @malva; }
 .device-row.connected { border-left-color: @salvia; background: mix(@base, @salvia, 0.09); }
 .device-row.connected image, .device-row.connected .device-name, .badge { color: @salvia; }
-.device-name { font-size: 14px; font-weight: bold; color: @texto; }
+.device-name { color: @texto; }
 .empty { padding: 20px; }
 .muted { opacity: 0.7; }
 .device-meta.error { color: @rosa; }
@@ -239,8 +236,7 @@ checkbutton.trust-toggle check {
 }
 checkbutton.trust-toggle label {
     color: @suave;
-    font-size: 11px;
-    margin: 0 0 0 6px;
+    margin: 0 0 0 8px;
     padding: 0;
 }
 checkbutton.trust-toggle:checked label { color: @salvia; }

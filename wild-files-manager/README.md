@@ -2,7 +2,7 @@
 
 Gestor de archivos local en **Python y GTK3**, con el estilo violeta de Wild Audio Panel y Wild Bluetooth Panel. El fondo es translúcido; el texto y los iconos mantienen su opacidad para facilitar la lectura.
 
-Carpeta del proyecto: `~/.config/wild-file-manager/`.
+Carpeta del proyecto: `~/.config/wild-files-manager/`.
 
 ## Archivos y requisitos
 
@@ -13,33 +13,34 @@ Carpeta del proyecto: `~/.config/wild-file-manager/`.
 | `storage_places.py` | Resolución de HDD y SDD_free y montaje asíncrono al pulsar sus accesos. |
 | `bookmarks.py` | Guardado de los accesos personales entre ejecuciones. |
 | `file_dnd.py` | Arrastrar y soltar archivos y carpetas. |
-| `style.css` | Colores, transparencia y espaciado. |
+| `pixel_folders.py` | Iconos de carpeta en bloques de 2 × 2 px con los colores del tema. |
+| `style.css` | Colores, tipografía, transparencia y espaciado. |
 | `README.md` | Uso, integración y límites de esta versión. |
 
-Necesita Python 3, PyGObject (`gi`), GTK3, Gdk3 y Gio. Utiliza las aplicaciones predeterminadas del escritorio para abrir archivos. La fuente configurada es `JetBrainsMono Nerd Font`, con `monospace` como alternativa.
+Necesita Python 3, PyGObject, GTK 3, GdkPixbuf y Gio. En la rama `pixel-art`,
+la lista, los accesos, la ruta y la búsqueda usan **Tiny5 a 16 px**. Si no
+la ves, [comprueba la instalación de la fuente](../README.md#fuente-y-requisitos)
+y cierra el gestor con **Ctrl + Q** antes de abrirlo de nuevo.
 
-La aplicación se coloca y ejecuta manualmente. Los seis archivos de código y estilo deben estar juntos.
+El dibujo de las carpetas está en `FOLDER` dentro de `pixel_folders.py`.
+Cada carácter representa un bloque: `.` es transparente y los demás
+corresponden a los colores de `ROLES`. El icono se reutiliza en todas las
+filas y cambia al elegir otro tono con **Super + Mayús + R**.
+Los archivos conservan sus iconos según el tipo.
 
 ## Ejecutar
 
-1. Crea la carpeta:
+Con la rama `pixel-art` en `~/.config`, conserva `wild-themes` junto a
+`wild-files-manager`. Pulsa **Super + E** o ejecuta:
 
-   ```bash
-   mkdir -p ~/.config/wild-file-manager
-   ```
-
-2. Guarda `main.py`, `file_backend.py`, `storage_places.py`, `bookmarks.py`, `file_dnd.py` y `style.css` en esa carpeta.
-
-3. Abre el gestor:
-
-   ```bash
-   python3 ~/.config/wild-file-manager/main.py
-   ```
+```bash
+python3 ~/.config/wild-files-manager/main.py
+```
 
 Puedes pasar una carpeta al iniciarlo:
 
 ```bash
-python3 ~/.config/wild-file-manager/main.py "$HOME/Descargas"
+python3 ~/.config/wild-files-manager/main.py "$HOME/Descargas"
 ```
 
 Usa una ruta que exista en tu equipo. Una segunda ejecución presenta la ventana existente; no la cierra.
@@ -116,10 +117,10 @@ Cuando escribes en una entrada de texto, copiar, cortar y pegar conservan su fun
 
 ## Ajustar la transparencia
 
-La primera línea de color en `style.css` es:
+Busca esta declaración de `.file-panel` en `style.css`:
 
 ```css
-@define-color file_panel_bg rgba(14, 3, 28, 0.72);
+background: alpha(@base, 0.81);
 ```
 
 El último valor controla la opacidad del fondo:
@@ -127,7 +128,7 @@ El último valor controla la opacidad del fondo:
 | Valor | Resultado |
 | --- | --- |
 | `0.55` | Más transparente. |
-| `0.72` | Ajuste inicial, 72 % de opacidad. |
+| `0.81` | Ajuste inicial, 81 % de opacidad. |
 | `0.85` | Fondo más sólido. |
 
 Después de editarlo, cierra y vuelve a abrir el gestor. La transparencia se aplica al fondo mediante CSS y un visual RGBA; no se reduce la opacidad de toda la ventana.
@@ -143,7 +144,7 @@ Estos ejemplos usan la configuración **Lua** del equipo.
 En la configuración Lua preparada para este equipo, `~/.config/hypr/hyprland.lua` contiene una tabla `local programs`. Sustituye únicamente su línea `fileManager = "nemo",` por:
 
 ```lua
-    fileManager = 'python3 "$HOME/.config/wild-file-manager/main.py"',
+    fileManager = 'python3 "$HOME/.config/wild-files-manager/main.py"',
 ```
 
 El valor es un comando completo: Python ejecuta el archivo de la aplicación. Se conserva la coma porque es una entrada de la tabla Lua.
@@ -161,7 +162,7 @@ Si prefieres poner el comando directamente en el atajo, sustituye la línea ante
 ```lua
 hl.bind(
     "SUPER + E",
-    hl.dsp.exec_cmd('python3 "$HOME/.config/wild-file-manager/main.py"')
+    hl.dsp.exec_cmd('python3 "$HOME/.config/wild-files-manager/main.py"')
 )
 ```
 
@@ -200,7 +201,7 @@ Cierra el gestor con `Ctrl + W` y vuelve a abrirlo con `Super + E` para aplicar 
 Para ver los errores de arranque, cierra primero la instancia abierta y ejecuta:
 
 ```bash
-python3 -u "$HOME/.config/wild-file-manager/main.py" 2>&1 | tee /tmp/wild-files.log
+python3 -u "$HOME/.config/wild-files-manager/main.py" 2>&1 | tee /tmp/wild-files.log
 ```
 
 El registro se reemplaza cada vez que ejecutas ese comando. Las operaciones de archivos también muestran sus errores en la interfaz.
@@ -209,7 +210,7 @@ El registro se reemplaza cada vez que ejecutas ese comando. Las operaciones de a
 | --- | --- |
 | `No module named 'gi'` | El intérprete utilizado debe tener PyGObject disponible. |
 | Conflicto entre GTK3 y Gdk4 | Conserva `gi.require_version("Gtk", "3.0")` y `gi.require_version("Gdk", "3.0")` antes de importar `gi.repository`. |
-| No encuentra `file_backend`, `storage_places`, `bookmarks`, `file_dnd` o `style.css` | Guarda los archivos junto a `main.py`, con sus nombres exactos. |
+| No encuentra `file_backend`, `storage_places`, `bookmarks`, `file_dnd`, `pixel_folders` o `style.css` | Guarda los archivos junto a `main.py`, con sus nombres exactos. |
 | No permite entrar en una carpeta | Comprueba la ruta y los permisos de tu usuario. |
 | No permite pegar | Comprueba que hayas copiado o cortado dentro del gestor y que no exista un destino con el mismo nombre. |
 | Un movimiento a otro disco falla | Lee el motivo y las rutas de recuperación del mensaje. Comprueba permisos, espacio y las limitaciones de enlaces duros, submontajes o atributos extendidos. |
@@ -223,7 +224,7 @@ Las pruebas usan carpetas temporales, configuración privada y una papelera aisl
 
 La actualización de la barra lateral supera otras ocho pruebas: resolución por nombre, nombres ambiguos, montaje sólo al pulsar, errores, comprobación asíncrona de la ruta alternativa y cancelación al navegar o cerrar. Los volúmenes se simularon; se usaron `Gtk.MountOperation` y `Gio.Cancellable` reales sin montar ningún disco físico.
 
-La ventana se ha comprobado a 1100 × 1000, sin recortes. Se verificó un visual RGBA de 32 bits y un alfa de fondo de 184/255, correspondiente a 0,72. El entorno de pruebas no tiene Hyprland: la transparencia del búfer está comprobada, pero el desenfoque debe verificarse en el escritorio real.
+La versión anterior se comprobó a 1100 × 1000 con un visual RGBA de 32 bits. El entorno de pruebas no tiene Hyprland: la transparencia del búfer está comprobada, pero el desenfoque debe verificarse en el escritorio real.
 
 ## Referencias
 

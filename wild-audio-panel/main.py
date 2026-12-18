@@ -199,22 +199,6 @@ class AudioGraph(Gtk.DrawingArea):
 
         return False
 
-    def rounded_rect(self, cr, x, y, width, height, radius):
-        """
-        Dibuja un rectángulo con esquinas redondeadas.
-        Cairo no trae esto directo en GTK3, así que lo hacemos a mano.
-        """
-
-        radius = min(radius, width / 2, height / 2)
-
-        cr.new_sub_path()
-        cr.arc(x + width - radius, y + radius, radius, -math.pi / 2, 0)
-        cr.arc(x + width - radius, y + height - radius, radius, 0, math.pi / 2)
-        cr.arc(x + radius, y + height - radius, radius, math.pi / 2, math.pi)
-        cr.arc(x + radius, y + radius, radius, math.pi, 3 * math.pi / 2)
-        cr.close_path()
-
-
     def update_colors(self, widget):
         # Consultar GTK solo al cambiar el estilo, no en cada fotograma.
         context = widget.get_style_context()
@@ -238,99 +222,61 @@ class AudioGraph(Gtk.DrawingArea):
         x, y = 14, 14
         w, h = width - 28, height - 28
 
-        # Fondo exterior.
-        cr.set_source_rgba(*self.colors["borde"], 0.95)
-        self.rounded_rect(cr, 0, 0, width, height, 18)
-        cr.fill()
-
-        # Fondo interior.
-        cr.set_source_rgba(*self.colors["base"], 0.90)
-        self.rounded_rect(cr, x, y, w, h, 14)
-        cr.fill()
-
+        # Coordenadas enteras para mantener nítidos los bloques y los picos.
         cr.save()
-        self.rounded_rect(cr, x, y, w, h, 14)
-        cr.clip()
+        cr.set_antialias(cairo.ANTIALIAS_NONE)
+        cr.set_source_rgba(*self.colors["borde"], 0.95)
+        cr.rectangle(0, 0, width, height)
+        cr.fill()
 
-        # Cuadrícula discreta.
-        cr.set_line_width(1)
-        cr.set_source_rgba(*self.colors["texto"], 0.07)
-
-        for i in range(1, 4):
-            grid_y = y + h * i / 4
-            cr.move_to(x + 12, grid_y)
-            cr.line_to(x + w - 12, grid_y)
-
+        cr.rectangle(x, y, w, h)
+        cr.set_source_rgba(*self.colors["base"], 0.90)
+        cr.fill_preserve()
+        cr.set_source_rgba(*self.colors["malva"], 0.35)
+        cr.set_line_width(2)
         cr.stroke()
 
         bottom = y + h - 12
         available_h = h - 24
+        inner_w = w - 24
+        cr.set_source_rgba(*self.colors["texto"], 0.07)
+        for i in range(1, 4):
+            cr.rectangle(x + 12, bottom - available_h * i // 4, inner_w, 1)
+        cr.fill()
 
-        # Repartir el espacio entre todas las barras.
-        slot = (w - 24) / len(self.values)
-        gap = min(4.0, slot * 0.35)
-        bar_w = slot - gap
-
-        # Los colores de las barras siguen el tema activo.
-        gradient = cairo.LinearGradient(
-            0, bottom,
-            0, bottom - available_h,
-        )
+        # El valor sigue siendo continuo. Solo el dibujo se divide en segmentos.
+        slot = inner_w / len(self.values)
+        gap = min(4, round(slot * 0.35))
+        gradient = cairo.LinearGradient(0, bottom, 0, bottom - available_h)
         gradient.add_color_stop_rgb(0.0, *self.colors["malva"])
         gradient.add_color_stop_rgb(0.55, *self.colors["rosa"])
         gradient.add_color_stop_rgb(1.0, *self.colors["texto"])
 
+        peaks = []
         for i, value in enumerate(self.values):
-            bar_x = x + 12 + i * slot + gap / 2
-            bar_h = max(2.0, value * available_h)
-            bar_y = bottom - bar_h
-
-            # Halo alrededor de cada barra.
-            cr.set_source_rgba(*self.colors["malva"], 0.12 * value)
-            self.rounded_rect(
-                cr,
-                bar_x - 2,
-                bar_y - 2,
-                bar_w + 4,
-                bar_h + 4,
-                5,
-            )
-            cr.fill()
-
-            # Barra principal.
-            cr.set_source(gradient)
-            self.rounded_rect(
-                cr,
-                bar_x,
-                bar_y,
-                bar_w,
-                bar_h,
-                bar_w / 2,
-            )
-            cr.fill()
-
-            # Pico individual.
+            left = round(i * slot)
+            bar_x = x + 12 + left + gap // 2
+            bar_w = max(1, round((i + 1) * slot) - left - gap)
+            bar_h = max(2, round(value * available_h))
+            cr.rectangle(bar_x, bottom - bar_h, bar_w, bar_h)
             if self.peaks[i] > 0.01:
-                peak_y = (
-                    bottom
-                    - max(2.0, self.peaks[i] * available_h)
-                    - 3
-                )
+                peak_y = bottom - max(2, round(self.peaks[i] * available_h)) - 3
+                peaks.append((bar_x, peak_y, bar_w))
 
-                cr.set_source_rgba(*self.colors["salvia"], 0.85)
-                cr.rectangle(
-                    bar_x, peak_y, bar_w, 2
-                )
-                cr.fill()
-
+        # Un único recorte para todas las barras; las separaciones son transparentes.
+        cr.save()
+        cr.clip()
+        cr.set_source(gradient)
+        for row in range(bottom, bottom - available_h, -7):
+            cr.rectangle(x + 12, row - 6, inner_w, 6)
+        cr.fill()
         cr.restore()
 
-        # Borde.
-        cr.set_line_width(1)
-        cr.set_source_rgba(*self.colors["malva"], 0.30)
-        self.rounded_rect(cr, x, y, w, h, 14)
-        cr.stroke()
-
+        cr.set_source_rgb(*self.colors["salvia"])
+        for bar_x, peak_y, bar_w in peaks:
+            cr.rectangle(bar_x, peak_y, bar_w, 2)
+        cr.fill()
+        cr.restore()
         return False
 
 

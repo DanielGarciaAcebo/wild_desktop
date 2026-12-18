@@ -77,6 +77,7 @@
 !/wild-files-manager/file_backend.py
 !/wild-files-manager/file_dnd.py
 !/wild-files-manager/main.py
+!/wild-files-manager/pixel_folders.py
 !/wild-files-manager/README.md
 !/wild-files-manager/storage_places.py
 !/wild-files-manager/style.css

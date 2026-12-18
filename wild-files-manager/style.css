@@ -1,8 +1,9 @@
 /* Wild · Archivos · GTK 3. Colores de wild-themes/panel_theme.py. */
 
 * {
-    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", "Symbols Nerd Font", monospace;
-    font-size: 12px;
+    font-family: "Tiny5", "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
+    font-size: 16px;
+    font-weight: normal;
     border-radius: 0;
     text-shadow: none;
     -gtk-icon-shadow: none;
@@ -34,9 +35,6 @@ window {
 /* Pictograma hecho con bloques: no necesitas instalar una fuente de iconos. */
 .section-title {
     color: @malva;
-    font-family: "Tiny5", "JetBrainsMono Nerd Font", monospace;
-    font-size: 16px;
-    font-weight: normal;
     letter-spacing: 1px;
     padding: 4px 0 5px 25px;
     border-bottom: 2px solid @canto;
@@ -183,7 +181,6 @@ menuitem:disabled { opacity: 0.5; }
 .toolbar { background: transparent; }
 .subtitle, .muted, .statusbar, .statusbar label {
     color: @suave;
-    font-size: 11px;
 }
 .statusbar { padding: 4px 2px; }
 .notice { color: @salvia; }
@@ -244,6 +241,6 @@ treeview.view header button {
     box-shadow: none;
     padding: 8px 5px;
 }
-treeview.view header button label { font-size: 11px; font-weight: bold; color: @salvia; }
+treeview.view header button label { color: @salvia; }
 treeview.view header button:hover label { color: @malva; }
 rubberband { background: alpha(@salvia, 0.22); border: 1px solid @salvia; }

@@ -1,8 +1,9 @@
 /* Wild · Audio · GTK 3. Colores de wild-themes/panel_theme.py. */
 
 * {
-    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", "Symbols Nerd Font", monospace;
-    font-size: 12px;
+    font-family: "Tiny5", "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
+    font-size: 16px;
+    font-weight: normal;
     border-radius: 0;
     text-shadow: none;
     -gtk-icon-shadow: none;
@@ -34,9 +35,6 @@ window {
 /* Pictograma hecho con bloques: no necesitas instalar una fuente de iconos. */
 .section-title {
     color: @malva;
-    font-family: "Tiny5", "JetBrainsMono Nerd Font", monospace;
-    font-size: 18px;
-    font-weight: normal;
     letter-spacing: 1px;
     padding: 4px 0 5px 25px;
     border-bottom: 2px solid @canto;
@@ -184,31 +182,44 @@ checkbutton {
     background: transparent;
     color: @texto;
     padding: 2px 0;
+    margin: 0;
     border: none;
     box-shadow: none;
 }
 
+/* El tema del escritorio puede restar espacio al indicador. La etiqueta
+ * reserva sus propios 8 px en output_check(), también si ocupa dos líneas. */
+checkbutton label { margin: 0; padding: 0; }
 checkbutton check {
-    min-width: 13px;
-    min-height: 13px;
+    min-width: 14px;
+    min-height: 14px;
+    margin: 0;
     background: @borde;
     color: @borde;
     border: 2px solid @canto;
     padding: 0;
     box-shadow: none;
+    -gtk-icon-source: none;
 }
 
 checkbutton:hover check { border-color: @malva; }
 checkbutton check:checked {
-    background: @salvia;
-    color: @borde;
+    background-color: @salvia;
     border-color: @salvia;
+    /* Marca escalonada de cinco bloques; sin depender del tema de iconos. */
+    background-image:
+        linear-gradient(@borde, @borde), linear-gradient(@borde, @borde),
+        linear-gradient(@borde, @borde), linear-gradient(@borde, @borde),
+        linear-gradient(@borde, @borde);
+    background-size: 2px 4px;
+    background-position: 2px 6px, 4px 8px, 6px 6px, 8px 4px, 10px 2px;
+    background-repeat: no-repeat;
 }
 
 /* La gráfica usa los mismos colores desde Cairo en main.py. */
 .left-column { min-width: 330px; }
 .right-column { min-width: 560px; }
-.title { font-size: 22px; color: @malva; font-weight: bold; }
+.title { color: @malva; }
 .info, .source-row {
     background: @placa;
     border: 2px solid @canto;
@@ -218,8 +229,8 @@ checkbutton check:checked {
 }
 .sources-box { padding: 3px 6px 5px 2px; }
 .source-row:hover { border-color: @salvia; }
-.source-name { color: @texto; font-weight: bold; font-size: 14px; }
-.source-media { color: @suave; font-size: 11px; }
+.source-name { color: @texto; }
+.source-media { color: @suave; }
 .source-row.muted {
     background: @base;
     border-color: @canto;
@@ -251,11 +262,11 @@ notebook.tabs tab {
 notebook.tabs tab label { color: @suave; }
 notebook.tabs tab:hover label { color: @texto; }
 notebook.tabs tab:checked { background: @malva; box-shadow: inset 0 -2px @canto; }
-notebook.tabs tab:checked label { color: @borde; font-weight: bold; }
+notebook.tabs tab:checked label { color: @borde; }
 .tab-page { padding: 9px; }
 
 /* Vúmetro por segmentos de 10 px; se conserva el control continuo. */
-scale value { color: @malva; font-weight: bold; }
+scale value { color: @malva; }
 scale trough {
     border: 1px solid @borde;
     box-shadow: none;

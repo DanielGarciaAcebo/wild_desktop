@@ -12,9 +12,20 @@ def text_label(text="", css_class=None):
     label = Gtk.Label(label=text)
     label.set_xalign(0)
     label.set_line_wrap(True)
+    label.set_line_wrap_mode(Pango.WrapMode.WORD_CHAR)
     if css_class:
         label.get_style_context().add_class(css_class)
     return label
+
+
+def output_check(text):
+    """Conservar toda la fila pulsable y separar el texto del indicador."""
+    button = Gtk.CheckButton()
+    label = text_label(text)
+    label.set_margin_start(8)
+    label.set_max_width_chars(30)
+    button.add(label)
+    return button
 
 
 def compact_combo():
@@ -231,7 +242,7 @@ class OutputPage(Gtk.Box):
         self.empty.set_no_show_all(True)
         self.content.pack_start(self.empty, False, False, 0)
 
-        self.move_existing = Gtk.CheckButton(label="Mover aplicaciones abiertas")
+        self.move_existing = output_check("Mover aplicaciones abiertas")
         self.move_existing.set_active(True)
         self.content.pack_start(self.move_existing, False, False, 0)
         self.apply_button = Gtk.Button(label="Aplicar salidas")
@@ -282,15 +293,12 @@ class OutputPage(Gtk.Box):
                 name = item["name"]
                 button = self.checks.get(name)
                 if button is None:
-                    button = Gtk.CheckButton()
-                    label = text_label(item["description"])
-                    label.set_max_width_chars(30)
-                    button.add(label)
+                    button = output_check(item["description"])
                     button.connect(
                         "toggled", lambda widget, key=name: self._toggled(widget, key)
                     )
                     self.checks[name] = button
-                    self.check_labels[name] = label
+                    self.check_labels[name] = button.get_child()
                     self.choices_box.pack_start(button, False, False, 0)
                     button.show_all()
                 self.check_labels[name].set_text(item["description"])
@@ -440,7 +448,7 @@ class DevicePage(Gtk.Box):
 
         self.move_existing = None
         if kind == "sink":
-            self.move_existing = Gtk.CheckButton(label="Mover aplicaciones abiertas")
+            self.move_existing = output_check("Mover aplicaciones abiertas")
             self.move_existing.set_active(True)
             self.content.pack_start(self.move_existing, False, False, 0)
         else:

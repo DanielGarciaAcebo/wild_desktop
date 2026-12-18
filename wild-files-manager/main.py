@@ -16,6 +16,7 @@ from gi.repository import Gdk, Gio, GLib, Gtk, Pango
 from file_backend import FileBackend
 from bookmarks import BookmarkStore
 from file_dnd import FileDragDrop
+from pixel_folders import folder_icon, place_image
 from storage_places import StoragePlaces
 
 
@@ -35,7 +36,8 @@ def label(text="", css_class=None):
 
 
 def icon_button(icon, tooltip, callback):
-    widget = Gtk.Button.new_from_icon_name(icon, Gtk.IconSize.BUTTON)
+    widget = Gtk.Button()
+    widget.add(place_image(icon))
     widget.set_tooltip_text(tooltip)
     widget.get_style_context().add_class("tool-button")
     widget.connect("clicked", callback)
@@ -205,6 +207,8 @@ class FileManagerWindow(Gtk.ApplicationWindow):
         self.tree.set_headers_visible(True)
         self.tree.set_rubber_banding(True)
         self.tree.get_style_context().add_class("file-list")
+        self.folder_pixbuf = folder_icon(self.tree)
+        self.tree.connect("style-updated", self._refresh_folder_icon)
         selection = self.tree.get_selection()
         selection.set_mode(Gtk.SelectionMode.MULTIPLE)
         selection.connect("changed", lambda *_: self._selection_changed())
@@ -214,8 +218,9 @@ class FileManagerWindow(Gtk.ApplicationWindow):
         name_column = Gtk.TreeViewColumn("Nombre")
         icon_cell = Gtk.CellRendererPixbuf()
         icon_cell.set_property("stock-size", Gtk.IconSize.LARGE_TOOLBAR)
+        icon_cell.set_property("xpad", 3)
         name_column.pack_start(icon_cell, False)
-        name_column.add_attribute(icon_cell, "icon-name", 1)
+        name_column.set_cell_data_func(icon_cell, self._file_icon)
         name_cell = Gtk.CellRendererText()
         name_cell.set_property("ellipsize", Pango.EllipsizeMode.END)
         name_column.pack_start(name_cell, True)
@@ -224,7 +229,7 @@ class FileManagerWindow(Gtk.ApplicationWindow):
         name_column.set_min_width(150)
         name_column.set_resizable(True)
         self.tree.append_column(name_column)
-        for title, index, width in (("Tipo", 3, 100), ("Tamaño", 4, 75), ("Modificado", 5, 130)):
+        for title, index, width in (("Tipo", 3, 128), ("Tamaño", 4, 86), ("Modificado", 5, 146)):
             cell = Gtk.CellRendererText()
             cell.set_property("ellipsize", Pango.EllipsizeMode.END)
             if index == 4:
@@ -271,11 +276,24 @@ class FileManagerWindow(Gtk.ApplicationWindow):
         if visual is not None and not self.get_realized():
             self.set_visual(visual)
 
+    def _refresh_folder_icon(self, tree):
+        # Todas las filas usan el mismo dibujo. Una paleta nueva no recarga el disco.
+        self.folder_pixbuf = folder_icon(tree)
+        tree.queue_draw()
+
+    def _file_icon(self, _column, cell, model, tree_iter, _data=None):
+        # GTK reutiliza la celda; asignar siempre la imagen de la fila actual.
+        name = model.get_value(tree_iter, 1)
+        if name == "folder-symbolic" and self.folder_pixbuf is not None:
+            cell.set_property("pixbuf", self.folder_pixbuf)
+        else:
+            cell.set_property("icon-name", name)
+
     def _add_place(self, sidebar, name, path, icon):
         widget = Gtk.Button()
         widget.get_style_context().add_class("place-button")
         row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-        row.pack_start(Gtk.Image.new_from_icon_name(icon, Gtk.IconSize.BUTTON), False, False, 0)
+        row.pack_start(place_image(icon), False, False, 0)
         row.pack_start(label(name), True, True, 0)
         widget.add(row)
         widget.set_tooltip_text(display_text(path))
@@ -342,9 +360,7 @@ class FileManagerWindow(Gtk.ApplicationWindow):
             widget = Gtk.Button()
             widget.get_style_context().add_class("place-button")
             row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-            row.pack_start(Gtk.Image.new_from_icon_name(
-                "folder-symbolic", Gtk.IconSize.BUTTON
-            ), False, False, 0)
+            row.pack_start(place_image("folder-symbolic"), False, False, 0)
             name = label(bookmark["name"])
             name.set_ellipsize(Pango.EllipsizeMode.END)
             name.set_max_width_chars(16)
