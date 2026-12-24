@@ -1,5 +1,6 @@
 """Arrastrar archivos locales; las transferencias las realiza FileBackend."""
 
+from typing import NamedTuple
 from urllib.parse import urlsplit
 
 import gi
@@ -9,6 +10,16 @@ gi.require_version("Gdk", "3.0")
 from gi.repository import Gdk, Gio, Gtk
 
 from storage_places import StoragePlaces
+
+
+class _Press(NamedTuple):
+    x: int
+    y: int
+    row: Gtk.TreePath
+    path: str
+    deferred: bool
+    ctrl: bool
+    plain: bool
 
 
 def paths_from_uris(uris):
@@ -45,6 +56,7 @@ class FileDragDrop:
         self._drop = None
         self._transfer_active = False
         self._press = None
+        self._last_click = None
         self._source_paths = []
         self._source_context = None
         self._targets = [Gtk.TargetEntry.new("text/uri-list", 0, 0)]
@@ -94,19 +106,39 @@ class FileDragDrop:
             widget.drag_dest_unset()
 
     def _press_event(self, tree, event):
-        if (event.button != 1 or event.type != Gdk.EventType.BUTTON_PRESS
-                or not self.window._can_act() or event.window != tree.get_bin_window()):
-            self._press = None
+        press, self._press = self._press, None
+        if (event.button != 1 or not self.window._can_act() or self._source_context is not None
+                or event.window != tree.get_bin_window()):
+            self._last_click = None
             return False
         hit = tree.get_path_at_pos(int(event.x), int(event.y))
         if not hit:
-            self._press = None
+            self._last_click = None
+            return False
+        path = tree.get_model()[hit[0]][0]["path"]
+        if event.type == Gdk.EventType.DOUBLE_BUTTON_PRESS:
+            # GDK envía PRESS, RELEASE, PRESS, DOUBLE_PRESS, RELEASE. Si
+            # reservamos el segundo PRESS para arrastrar, GTK no lo contó.
+            # Activar sólo en ese caso evita abrir dos veces un archivo.
+            last, self._last_click = self._last_click, None
+            if press is None or not press.deferred:
+                return False
+            if press.plain and last == press.path == path and press.row == hit[0]:
+                tree.row_activated(hit[0], hit[1])
+            else:
+                # Mantener el clic normal (por ejemplo, Ctrl para desmarcar).
+                self._press = press
+            return True
+        if event.type != Gdk.EventType.BUTTON_PRESS:
+            self._last_click = None
             return False
         selection = tree.get_selection()
         ctrl = bool(event.state & Gdk.ModifierType.CONTROL_MASK)
         shift = bool(event.state & Gdk.ModifierType.SHIFT_MASK)
         defer_selection = not shift and selection.path_is_selected(hit[0])
-        self._press = (int(event.x), int(event.y), hit[0].copy(), bool(defer_selection), ctrl)
+        plain = not (ctrl or shift or event.state & Gdk.ModifierType.MOD1_MASK)
+        self._press = _Press(int(event.x), int(event.y), hit[0].copy(), path,
+                             defer_selection, ctrl, plain)
         if defer_selection:
             tree.grab_focus()
             return True
@@ -114,28 +146,31 @@ class FileDragDrop:
 
     def _release_event(self, tree, event):
         press, self._press = self._press, None
-        if event.button == 1 and press is not None and press[3] and self._source_context is None:
-            selection = tree.get_selection()
-            if press[4]:
-                selection.unselect_path(press[2])
-            else:
-                selection.unselect_all()
-                selection.select_path(press[2])
-                tree.set_cursor(press[2])
-            return True
-        return False
+        self._last_click = None
+        if (event.button != 1 or press is None or self._source_context is not None
+                or not self.window._can_act()):
+            return False
+        self._last_click = press.path if press.plain else None
+        if not press.deferred:
+            return False
+        if press.ctrl:
+            tree.get_selection().unselect_path(press.row)
+        else:
+            tree.set_cursor(press.row)
+        return True
 
     def _source_motion(self, tree, event):
         if self._press is None or not event.state & Gdk.ModifierType.BUTTON1_MASK:
             return False
         if not self.window._can_act() or self._source_context is not None:
             return False
-        if not tree.drag_check_threshold(self._press[0], self._press[1], int(event.x), int(event.y)):
+        if not tree.drag_check_threshold(self._press.x, self._press.y, int(event.x), int(event.y)):
             return False
         self._source_paths = [entry["path"] for entry in self.window.selected_entries()]
         if not self._source_paths:
             return False
         self._press = None
+        self._last_click = None
         self._source_context = tree.drag_begin_with_coordinates(
             self._target_list, Gdk.DragAction.COPY | Gdk.DragAction.MOVE,
             1, event, -1, -1,
@@ -296,6 +331,8 @@ class FileDragDrop:
             Gtk.drag_finish(pending["context"], bool(success), False, pending["time"])
 
     def cancel_pending(self):
+        self._press = None
+        self._last_click = None
         if not self._transfer_active:
             self.storage.cancel()
             self._finish(False)

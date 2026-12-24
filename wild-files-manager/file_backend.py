@@ -12,6 +12,7 @@ import errno
 import hashlib
 import mimetypes
 import os
+import re
 import shutil
 import stat
 import threading
@@ -97,6 +98,12 @@ def _icon_for(content_type, is_dir, broken_link):
     return "text-x-generic-symbolic"
 
 
+def filename_key(item):
+    """Orden natural: foto2 antes que foto10, incluso si hay varios números."""
+    parts = re.split(r"([0-9]+)", item["display_name"].casefold())
+    return tuple(int(part) if i % 2 else part for i, part in enumerate(parts)), item["name"]
+
+
 def read_directory(path, canceled=None):
     """Devuelve metadatos, incluidos ocultos; la interfaz aplica los filtros."""
     result = []
@@ -132,7 +139,7 @@ def read_directory(path, canceled=None):
                 "content_type": content_type,
                 "icon_name": _icon_for(content_type, is_dir, broken_link),
             })
-    result.sort(key=lambda item: (not item["is_dir"], item["display_name"].casefold(), item["name"]))
+    result.sort(key=lambda item: (not item["is_dir"], filename_key(item)))
     return result
 
 

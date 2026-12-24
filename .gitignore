@@ -85,6 +85,8 @@
 !/wild-files-manager/README.md
 !/wild-files-manager/storage_places.py
 !/wild-files-manager/style.css
+!/wild-files-manager/tests/
+!/wild-files-manager/tests/test_navigation.py
 !/wofi/
 !/wofi/config
 !/wofi/style.css

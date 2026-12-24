@@ -13,7 +13,7 @@ gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
 from gi.repository import Gdk, Gio, GLib, Gtk, Pango
 
-from file_backend import FileBackend
+from file_backend import FileBackend, filename_key
 from bookmarks import BookmarkStore
 from file_dnd import FileDragDrop
 from pixel_folders import folder_icon, place_image
@@ -203,6 +203,7 @@ class FileManagerWindow(Gtk.ApplicationWindow):
         self.filter_model = self.store.filter_new()
         self.filter_model.set_visible_func(self._visible)
         self.tree = Gtk.TreeView(model=self.filter_model)
+        self.tree.set_activate_on_single_click(False)
         self.tree.set_enable_search(False)
         self.tree.set_headers_visible(True)
         self.tree.set_rubber_banding(True)
@@ -239,6 +240,13 @@ class FileManagerWindow(Gtk.ApplicationWindow):
             column.set_fixed_width(width)
             column.set_resizable(True)
             self.tree.append_column(column)
+        self.sort_key = "name"
+        self.sort_descending = False
+        for column, key in zip(self.tree.get_columns(), ("name", "type", "size", "mtime")):
+            column.set_clickable(True)
+            column.connect("clicked", self._sort_clicked, key)
+        name_column.set_sort_indicator(True)
+        name_column.set_sort_order(Gtk.SortType.ASCENDING)
         scroll = Gtk.ScrolledWindow()
         scroll.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
         scroll.add(self.tree)
@@ -637,6 +645,7 @@ class FileManagerWindow(Gtk.ApplicationWindow):
     def _path_activated(self, entry):
         path = entry.get_text()
         if path:
+            self.tree.grab_focus()
             self.navigate(path)
 
     def go_back(self):
@@ -664,8 +673,11 @@ class FileManagerWindow(Gtk.ApplicationWindow):
             return
         restore = set(self.pending_selection)
         self.pending_selection.clear()
-        if path == self.current_path:
+        changed = path != self.current_path
+        if not changed:
             restore.update(item["path"] for item in self.selected_entries())
+        elif not restore and self.current_path and os.path.dirname(self.current_path) == path:
+            restore.add(self.current_path)
         mode, index = self.pending_navigation or ("refresh", None)
         self.pending_navigation = None
         if mode == "history" and index is not None and 0 <= index < len(self.history):
@@ -676,9 +688,7 @@ class FileManagerWindow(Gtk.ApplicationWindow):
         self.current_path = path
         self.path_entry.set_text(display_text(path))
         self.path_entry.set_tooltip_text(display_text(path))
-        self.entries = sorted(entries, key=lambda item: (
-            not item["is_dir"], item["display_name"].casefold(), item["name"]
-        ))
+        self.entries = entries  # El backend ya las ordena por nombre en segundo plano.
         self._update_place_active()
 
         self.populate_generation += 1
@@ -688,6 +698,8 @@ class FileManagerWindow(Gtk.ApplicationWindow):
             self.populate_source = None
         self.filling = True
         self.store.clear()
+        if changed and self.search.get_text():
+            self.search.set_text("")
         remaining = iter(self.entries)
 
         def fill():
@@ -698,11 +710,15 @@ class FileManagerWindow(Gtk.ApplicationWindow):
                     item = next(remaining)
                 except StopIteration:
                     self.populate_source = None
+                    if self.sort_key != "name" or self.sort_descending:
+                        self._apply_order()
+                    if restore:
+                        self._restore_selection(restore)
                     self.filling = False
-                    for row in self.filter_model:
-                        if row[0]["path"] in restore:
-                            self.tree.get_selection().select_path(row.path)
                     self._update_actions()
+                    if (self._can_act() and not self.dialogs
+                            and self.get_focus() not in (self.path_entry, self.search)):
+                        self.tree.grab_focus()
                     self._update_status()
                     return False
                 self.store.append(self._row_values(item))
@@ -711,6 +727,50 @@ class FileManagerWindow(Gtk.ApplicationWindow):
 
         self.populate_source = GLib.idle_add(fill)
         self._update_actions()
+
+    def _restore_selection(self, paths):
+        # Los índices de la vista no coinciden con los del almacén si hay ocultos.
+        first = True
+        for row in self.filter_model:
+            if row[0]["path"] not in paths:
+                continue
+            if first:
+                self.tree.set_cursor(row.path)
+                self.tree.scroll_to_cell(row.path, None, False, 0.0, 0.0)
+                if len(paths) == 1:
+                    return
+                first = False
+            else:
+                self.tree.get_selection().select_path(row.path)
+
+    def _sort_clicked(self, column, key):
+        if not self._can_act():
+            return
+        self.sort_descending = self.sort_key == key and not self.sort_descending
+        self.sort_key = key
+        for header in self.tree.get_columns():
+            header.set_sort_indicator(header == column)
+        column.set_sort_order(Gtk.SortType.DESCENDING if self.sort_descending
+                              else Gtk.SortType.ASCENDING)
+        self._apply_order()
+        self.tree.grab_focus()
+
+    def _apply_order(self):
+        # Reordenar el modelo conserva la selección; no se vuelve a leer el disco.
+        entries = self.entries
+        if len(entries) < 2:
+            return
+        if self.sort_key == "type":
+            keys = [row[3].casefold() for row in self.store]
+        elif self.sort_key == "name":
+            keys = [filename_key(item) for item in entries]
+        else:
+            # Bytes y marca temporal reales, no el tamaño y la fecha formateados.
+            keys = [item[self.sort_key] for item in entries]
+        order = sorted(range(len(entries)), key=keys.__getitem__, reverse=self.sort_descending)
+        order.sort(key=lambda i: not entries[i]["is_dir"])
+        self.entries = [entries[i] for i in order]
+        self.store.reorder(order)
 
     @staticmethod
     def _row_values(item):
@@ -818,7 +878,7 @@ class FileManagerWindow(Gtk.ApplicationWindow):
         return [model[path][0] for path in paths]
 
     def _selection_changed(self):
-        if hasattr(self, "backend") and not self.closed:
+        if hasattr(self, "backend") and not self.closed and not self.filling:
             self._update_actions()
             self._update_status()
 
@@ -870,6 +930,12 @@ class FileManagerWindow(Gtk.ApplicationWindow):
     def _row_activated(self, _tree, path, _column):
         if self._can_act():
             self._open_entry(self.filter_model[path][0])
+
+    def _open_selected(self):
+        if self._can_act():
+            entries = self.selected_entries()
+            if len(entries) == 1:
+                self._open_entry(entries[0])
 
     def open_terminal(self):
         if not self._can_act():
@@ -1003,8 +1069,10 @@ class FileManagerWindow(Gtk.ApplicationWindow):
         return dialog
 
     def _context_menu(self, tree, event):
-        if event.button != 3 or not self._can_act():
+        if (event.button != 3 or event.type != Gdk.EventType.BUTTON_PRESS
+                or event.window != tree.get_bin_window() or not self._can_act()):
             return False
+        tree.grab_focus()
         hit = tree.get_path_at_pos(int(event.x), int(event.y))
         selection = tree.get_selection()
         if hit:
@@ -1017,7 +1085,7 @@ class FileManagerWindow(Gtk.ApplicationWindow):
         count = len(self.selected_entries())
         menu = Gtk.Menu()
         actions = (
-            ("Abrir", lambda: self._open_entry(self.selected_entries()[0]), count == 1),
+            ("Abrir", self._open_selected, count == 1),
             ("Copiar", lambda: self.copy_selected(False), count > 0),
             ("Cortar", lambda: self.copy_selected(True), count > 0),
             ("Pegar", self.paste, bool(self.clipboard_paths)),
@@ -1049,7 +1117,18 @@ class FileManagerWindow(Gtk.ApplicationWindow):
         if ctrl and key in (Gdk.KEY_q, Gdk.KEY_w):
             self.request_close()
             return True
-        if isinstance(self.get_focus(), (Gtk.Entry, Gtk.TextView)):
+        focus = self.get_focus()
+        if key == Gdk.KEY_Escape and focus is self.path_entry:
+            self.path_entry.set_text(display_text(self.current_path or ""))
+            self.tree.grab_focus()
+            return True
+        if key == Gdk.KEY_Down and focus is self.search and self._can_act():
+            self._refilter()
+            if self.filter_model.iter_n_children(None):
+                self.tree.grab_focus()
+                self.tree.set_cursor(Gtk.TreePath.new_first())
+            return True
+        if isinstance(focus, (Gtk.Entry, Gtk.TextView)):
             return False
         if ctrl and key == Gdk.KEY_h:
             self.hidden_button.set_active(not self.hidden_button.get_active())
@@ -1075,14 +1154,18 @@ class FileManagerWindow(Gtk.ApplicationWindow):
             self.go_back()
         elif alt and key == Gdk.KEY_Right:
             self.go_forward()
-        elif alt and key == Gdk.KEY_Up:
+        elif (alt and key == Gdk.KEY_Up) or (
+                key == Gdk.KEY_BackSpace and focus is self.tree and not (alt or ctrl or shift)):
             self.go_up()
+        elif key == Gdk.KEY_Escape and focus is self.tree:
+            if self.search.get_text():
+                self._stop_search()
+            else:
+                self.tree.get_selection().unselect_all()
         elif key in (Gdk.KEY_Return, Gdk.KEY_KP_Enter):
-            if self.get_focus() is not self.tree:
+            if focus is not self.tree:
                 return False
-            entries = self.selected_entries()
-            if self._can_act() and len(entries) == 1:
-                self._open_entry(entries[0])
+            self._open_selected()
         else:
             return False
         return True

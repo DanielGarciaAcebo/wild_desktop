@@ -50,9 +50,10 @@ Usa una ruta que exista en tu equipo. Una segunda ejecución presenta la ventana
 - La barra lateral muestra Inicio, Descargas y Documentos configurados en el sistema, HDD, SDD_free y Sistema. Se han retirado Escritorio, Imágenes, Música y Vídeos de los accesos; sus carpetas siguen disponibles al navegar.
 - La barra de ruta permite escribir una ubicación directamente.
 - El icono de terminal junto a la ruta abre Alacritty en la carpeta que estás viendo. Usa la ubicación ya cargada, aunque hayas escrito otra ruta sin pulsar Intro. Si el programa no está disponible o la carpeta ha desaparecido, muestra un error.
-- Los botones de navegación permiten retroceder, avanzar, subir al directorio padre y recargar.
-- Doble clic o Intro abre una carpeta o un archivo con su aplicación predeterminada.
-- La búsqueda filtra los nombres de la carpeta actual; no recorre subcarpetas.
+- Al subir o volver a la carpeta padre se selecciona y se muestra la carpeta que acabas de dejar, si está visible.
+- Un clic selecciona. Doble clic o Intro entra en la carpeta o abre el archivo con su aplicación predeterminada. Arrastrar una selección de varios elementos conserva el grupo.
+- Pulsa Nombre, Tipo, Tamaño o Modificado para ordenar. Repite para invertir el orden. Las carpetas se mantienen arriba y los nombres con números se ordenan de forma natural: `foto2` antes que `foto10`.
+- La búsqueda filtra los nombres de la carpeta actual. Se limpia al entrar en otra carpeta y se conserva al recargar con F5. Desde el buscador, pulsa ↓ para seleccionar el primer resultado y luego Intro para abrirlo.
 - El icono de carpeta nueva está integrado en el extremo derecho del buscador. Abre el mismo diálogo que `Ctrl + Shift + N`.
 - La lista admite selección múltiple para copiar, cortar o enviar varios elementos a la papelera.
 
@@ -92,7 +93,9 @@ La operación se ejecuta en segundo plano y el arrastre no se confirma como term
 | `Ctrl + F` | Buscar en la carpeta actual. |
 | `Ctrl + H` | Mostrar u ocultar archivos ocultos. |
 | `Alt + Izquierda` / `Alt + Derecha` | Atrás / adelante. |
-| `Alt + Arriba` | Subir al directorio padre. |
+| `Alt + Arriba` o `Retroceso` en la lista | Subir al directorio padre. |
+| `Esc` | Cancelar la edición de la ruta, limpiar el filtro o quitar la selección según el foco. |
+| `Ctrl + A` | Seleccionar todos los elementos visibles. |
 | `F5` | Recargar. |
 | `Ctrl + Shift + N` | Crear carpeta. |
 | `Ctrl + D` | Añadir un acceso a una carpeta. |
@@ -217,6 +220,14 @@ El registro se reemplaza cada vez que ejecutas ese comando. Las operaciones de a
 | El fondo se ve sólido | Comprueba el alfa del CSS y las reglas de Hyprland que puedan forzar la ventana a ser opaca. |
 
 ## Validación
+
+Para probar la navegación sin abrir ventanas, desde `~/.config`:
+
+```bash
+python3 -B -m unittest discover -s wild-files-manager/tests -v
+```
+
+Estas pruebas utilizan directorios temporales, modelos de GTK3 y eventos sintéticos de GDK. Para comprobar el ratón en tu sesión, filtra una carpeta, ábrela con doble clic, sube con Retroceso y comprueba que sigue seleccionada. Después selecciona dos elementos con Ctrl y arrástralos juntos.
 
 Se han superado 27 pruebas de operaciones de archivos, nueve de persistencia de accesos y siete recorridos de integración con GTK3/Gio reales. Los cinco recorridos nuevos utilizan eventos reales de ratón mediante XTEST: icono de nueva carpeta, gestión de accesos, arrastre múltiple a una carpeta, copia con Ctrl al lateral, error de colisión visible, arrastre externo y movimiento entre sistemas de archivos.
 
